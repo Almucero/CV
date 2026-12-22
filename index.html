@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Currículum de Álvaro Jiménez Muñoz — Desarrollador de software multiplataforma especializado en IA y Big Data. Experiencia dual en VIEWNEXT, proyectos reales, stack técnico y certificaciones."
+    />
+    <meta name="author" content="Álvaro Jiménez Muñoz" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Álvaro Jiménez Muñoz — Desarrollador Software · IA &amp; Big Data" />
+    <meta
+      property="og:description"
+      content="CV interactivo bilingüe (ES/EN) con experiencia en VIEWNEXT, proyectos de IA/Big Data y Full-Stack, formación en CPIFP Alan Turing y certificaciones verificadas."
+    />
+    <meta property="og:url" content="https://almucero.github.io/CV/" />
+    <meta property="og:image" content="https://almucero.github.io/CV/preview-desktop.png" />
+    <meta name="theme-color" content="#2563EB" />
+    <title>Álvaro Jiménez Muñoz — Currículum</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("cv-theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">Saltar al contenido</a>
+
+    <!-- Mobile / Tablet compact bar -->
+    <header class="mobile-bar" aria-label="Controles">
+      <a class="mobile-bar__brand" href="#perfil">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Álvaro Jiménez</span>
+      </a>
+      <div class="mobile-bar__actions">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          data-action="theme"
+          aria-label="Cambiar tema"
+          title="Cambiar tema"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          data-action="print"
+          aria-label="Imprimir / PDF"
+          title="Imprimir / PDF"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <!-- Sticky Profile Rail -->
+      <aside class="sidebar" aria-label="Perfil y contacto">
+        <div class="sidebar__card">
+          <div class="identity">
+            <div class="avatar-wrap">
+              <img
+                id="profile-photo"
+                src="./assets/photo.jpg"
+                alt="Álvaro Jiménez Muñoz"
+                width="124"
+                height="124"
+              />
+              <div class="avatar-fallback" aria-hidden="true">AJ</div>
+            </div>
+            <div class="identity__text">
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-i18n="status">Málaga · Abierto a oportunidades</span>
+              </span>
+              <h1 class="identity__name">Álvaro Jiménez Muñoz</h1>
+              <p class="identity__role" data-i18n="role">Software Developer · IA &amp; Big Data</p>
+              <p class="identity__edu" data-i18n="tagline">
+                DAM · Máster FP IA y Big Data · Full-Stack &amp; Datos
+              </p>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <a class="btn-primary" href="mailto:alvarokilor@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span data-i18n="emailBtn">Contactar</span>
+            </a>
+            <button type="button" class="btn-secondary" data-action="copy-email">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="copyEmail">Copiar email</span>
+            </button>
+          </div>
+
+          <ul class="contact-list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <div>
+                <span>Email</span>
+                <a href="mailto:alvarokilor@gmail.com">alvarokilor@gmail.com</a>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <span data-i18n="phoneLabel">Teléfono</span>
+                <a href="tel:+34722191333">+34 722 191 333</a>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <span data-i18n="locationLabel">Ubicación</span>
+                <strong>Málaga, Andalucía, España</strong>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <div>
+                <span>GitHub</span>
+                <a href="https://github.com/Almucero" target="_blank" rel="noopener">github.com/Almucero</a>
+              </div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <div>
+                <span>LinkedIn</span>
+                <a href="https://www.linkedin.com/in/almucero/" target="_blank" rel="noopener">linkedin.com/in/almucero</a>
+              </div>
+            </li>
+          </ul>
+
+          <div class="sidebar__divider"></div>
+
+          <section class="sidebar__section" aria-labelledby="sidebar-lang-title">
+            <h2 class="mini-title" id="sidebar-lang-title" data-i18n="sections.languages">Idiomas</h2>
+            <ul class="lang-bars" id="languages-list"></ul>
+          </section>
+
+          <div class="sidebar__controls">
+            <div class="lang-switch" role="group" aria-label="Idioma">
+              <button type="button" data-lang="es" aria-pressed="true">ES</button>
+              <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <div class="sidebar__controls-right">
+              <button
+                type="button"
+                class="icon-btn"
+                data-action="theme"
+                aria-label="Cambiar tema"
+                title="Cambiar tema"
+              >
+                <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </button>
+              <button type="button" class="btn-print" data-action="print">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span data-i18n="print">PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content" id="main-content">
+        <nav class="section-nav" aria-label="Secciones del currículum">
+          <a href="#perfil" class="section-nav__link is-active" data-i18n="nav.about">Perfil</a>
+          <a href="#experiencia" class="section-nav__link" data-i18n="nav.experience">Experiencia</a>
+          <a href="#proyectos" class="section-nav__link" data-i18n="nav.projects">Proyectos</a>
+          <a href="#formacion" class="section-nav__link" data-i18n="nav.education">Formación</a>
+          <a href="#competencias" class="section-nav__link" data-i18n="nav.skills">Stack</a>
+          <a href="#certificaciones" class="section-nav__link" data-i18n="nav.certifications">Certificados</a>
+        </nav>
+
+        <!-- 01 · Profile -->
+        <section class="card hero-summary reveal" id="perfil">
+          <div class="section-head">
+            <span class="section-index">01</span>
+            <h2 data-i18n="sections.about">Perfil profesional</h2>
+          </div>
+          <p class="lead-text" data-i18n="aboutLead"></p>
+          <p class="body-text" data-i18n="aboutBody"></p>
+          <div class="metrics-grid" id="metrics-grid"></div>
+        </section>
+
+        <!-- 02 · Experience -->
+        <section class="section reveal" id="experiencia">
+          <div class="section-head">
+            <span class="section-index">02</span>
+            <h2 data-i18n="sections.experience">Experiencia profesional</h2>
+          </div>
+          <div class="timeline" id="experience-list"></div>
+        </section>
+
+        <!-- 03 · Projects -->
+        <section class="section reveal" id="proyectos">
+          <div class="section-head section-head--split">
+            <div class="section-head__title">
+              <span class="section-index">03</span>
+              <h2 data-i18n="sections.projects">Proyectos destacados</h2>
+            </div>
+            <div class="filter-bar" id="project-filters" role="group" aria-label="Filtrar proyectos"></div>
+          </div>
+          <div class="projects-grid" id="projects-list"></div>
+        </section>
+
+        <!-- 04 · Education -->
+        <section class="section reveal" id="formacion">
+          <div class="section-head">
+            <span class="section-index">04</span>
+            <h2 data-i18n="sections.education">Formación académica</h2>
+          </div>
+          <div class="edu-grid" id="education-list"></div>
+        </section>
+
+        <!-- 05 · Skills & Soft Skills -->
+        <section class="section reveal" id="competencias">
+          <div class="section-head">
+            <span class="section-index">05</span>
+            <h2 data-i18n="sections.skills">Stack técnico y competencias</h2>
+          </div>
+          <div class="skills-grid" id="skills-list"></div>
+          <div class="card soft-card">
+            <div class="soft-card__group">
+              <h3 class="mini-title" data-i18n="sections.soft">Habilidades blandas</h3>
+              <div class="chip-group" id="soft-list"></div>
+            </div>
+            <div class="soft-card__group">
+              <h3 class="mini-title" data-i18n="sections.interests">Áreas de interés</h3>
+              <div class="chip-group" id="interests-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 · Certifications -->
+        <section class="section reveal" id="certificaciones">
+          <div class="section-head section-head--split">
+            <div class="section-head__title">
+              <span class="section-index">06</span>
+              <h2 data-i18n="sections.certifications">Certificaciones</h2>
+            </div>
+            <div class="filter-bar" id="cert-filters" role="group" aria-label="Filtrar certificaciones"></div>
+          </div>
+          <div class="certs-grid" id="certs-list"></div>
+        </section>
+
+        <footer class="footer">
+          <p id="footer-copy"></p>
+          <p class="footer__links">
+            <a href="https://github.com/Almucero/CV" target="_blank" rel="noopener" data-i18n="footerRepo">Código fuente</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/almucero/" target="_blank" rel="noopener">LinkedIn</a>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:alvarokilor@gmail.com">alvarokilor@gmail.com</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Detail Slide-Over Drawer -->
+    <div class="drawer" id="detail-drawer" hidden>
+      <div class="drawer__backdrop" data-close-drawer></div>
+      <div
+        class="drawer__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+        tabindex="-1"
+      >
+        <div class="drawer__header">
+          <div>
+            <p class="drawer__eyebrow" id="drawer-eyebrow"></p>
+            <h2 id="drawer-title"></h2>
+          </div>
+          <button type="button" class="icon-btn" data-close-drawer aria-label="Cerrar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="drawer__body" id="drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>

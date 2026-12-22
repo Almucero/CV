@@ -1,126 +1,65 @@
-# CV — Integración con GitHub y LinkedIn
+<div align="center">
 
-Repositorio central para gestionar el CV y mantener conectadas las herramientas de **GitHub** y **LinkedIn** desde Antigravity (y cualquier cliente MCP compatible).
+# Álvaro Jiménez Muñoz
 
-> **Importante:** Este repositorio es **público**. Nunca subas cookies (`li_at`), tokens, `.env`, sesiones de navegador (`~/.linkedin-mcp/`), ni datos personales sensibles (esos van en `private/`, excluido en `.gitignore`).
+**Software Developer · Inteligencia Artificial & Big Data**  
+Málaga, España · DAM & Máster FP en IA y Big Data (`CPIFP Alan Turing`)
 
----
+[![CV Web en vivo](https://img.shields.io/badge/CV%20Web-Ver%20en%20vivo-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://almucero.github.io/CV/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-almucero-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/almucero/)
+[![GitHub](https://img.shields.io/badge/GitHub-Almucero-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Almucero)
+[![Email](https://img.shields.io/badge/Email-alvarokilor%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:alvarokilor@gmail.com)
+[![Cambridge C1](https://img.shields.io/badge/Ingl%C3%A9s-Cambridge%20C1-D97706?style=for-the-badge)](https://almucero.github.io/CV/#certificaciones)
 
-## Qué permite (y qué no) cada conexión
-
-| Servicio | Mecanismo | Ver / Leer | Modificar | Notas |
-| --- | --- | --- | --- | --- |
-| **GitHub** | `gh` CLI (autenticado como `Almucero`) | Repos, perfil, README, issues, PRs, Actions | Crear/editar repos, commits, PRs, issues | Plugin oficial de Antigravity opcional |
-| **LinkedIn** | MCP [`stickerdaniel/linkedin-mcp-server`](https://github.com/stickerdaniel/linkedin-mcp-server) `v4.33.0` (vía `uvx`) | Tu perfil completo (`get_my_profile`), perfiles, empresas, posts, empleos, bandeja de entrada | Guardar empleos, enviar mensajes, responder conversaciones, enviar invitaciones | **No edita campos del perfil** (titular, acerca de, experiencia, estudios, etc.) |
-| **Edición de perfil LinkedIn** | Manual / navegador asistido | — | Sí, bajo confirmación | La API oficial de LinkedIn no expone endpoints para editar el perfil |
-
-### Por qué se usa `stickerdaniel/linkedin-mcp-server` y no la API oficial
-
-La API oficial de LinkedIn (OAuth 2.0) para aplicaciones estándar solo ofrece:
-- Lectura básica de identidad (`openid`, `profile`, `email`: nombre, foto, email).
-- Publicación y borrado de posts (`w_member_social`).
-
-No permite leer experiencia/educación/aptitudes ni modificar ningún campo del perfil. `stickerdaniel/linkedin-mcp-server` (Apache-2.0) funciona en local con tu propia sesión de navegador y sí permite leer tu perfil completo, consultar empleos y gestionar mensajes.
-
-> [!WARNING]
-> Al usar automatización con tu sesión de navegador en lugar de la API oficial, haz un uso moderado y personal (evita scraping masivo o acciones repetitivas), ya que LinkedIn puede restringir cuentas que infrinjan sus términos de servicio.
+</div>
 
 ---
 
-## Estructura del repositorio
+## Vista previa
 
-```text
-.
-├── AGENTS.md                         # Contexto y reglas para agentes IA
-├── README.md                         # Esta guía
-├── .env.example                      # Variables opcionales del servidor LinkedIn MCP
-├── .gitattributes
-├── .gitignore                        # Bloquea sesiones, tokens, .env y private/
-├── config/
-│   └── mcp_config.example.json       # Plantilla segura del servidor MCP (sin secretos)
-├── cv/
-│   └── README.md                     # Carpeta preparada para fuentes y versiones del CV
-└── scripts/
-    ├── check-setup.ps1               # Comprueba git, gh, uvx, MCP config y sesión
-    ├── linkedin-login.ps1            # Inicia sesión o importa sesión del navegador
-    └── linkedin-status.ps1           # Comprueba si la sesión de LinkedIn sigue activa
-```
+![Vista previa del CV web en escritorio](preview-desktop.png)
+
+> **Web interactiva publicada en [almucero.github.io/CV](https://almucero.github.io/CV/)** — selector **ES / EN**, modo claro/oscuro, filtros interactivos, vista de detalle y exportación optimizada a **PDF / A4**.
 
 ---
 
-## Puesta en marcha
+## Perfil
 
-### 1. GitHub
+Desarrollador de software multiplataforma en especialización en **Inteligencia Artificial y Big Data**, con dos estancias de Formación Profesional Dual en **VIEWNEXT** (Málaga). Me gusta construir soluciones completas: pipelines de datos en streaming, aplicaciones con RAG/LLMs, APIs REST y frontends web y móviles.
 
-Comprueba que `gh` está instalado y autenticado:
-
-```powershell
-gh auth status
-```
-
-Si entras desde un equipo nuevo:
-
-```powershell
-gh auth login
-```
-
-### 2. LinkedIn MCP (`uvx` + versión fija `4.33.0`)
-
-1. Instala `uv` (incluye `uvx`):
-
-   ```powershell
-   winget install --id=astral-sh.uv -e
-   ```
-
-2. Añade el bloque de [`config/mcp_config.example.json`](config/mcp_config.example.json) a tu configuración global de Antigravity (`~/.gemini/config/mcp_config.json`):
-
-   ```json
-   {
-     "mcpServers": {
-       "mcp-server-linkedin": {
-         "command": "uvx",
-         "args": ["mcp-server-linkedin==4.33.0", "--transport", "stdio"],
-         "env": {
-           "UV_HTTP_TIMEOUT": "300"
-         }
-       }
-     }
-   }
-   ```
-
-   *(En este equipo ya está enganchado en `~/.gemini/config/mcp_config.json`. Reinicia Antigravity si es la primera vez tras instalar `uv` para que recargue las herramientas MCP.)*
-
-3. Inicia sesión en LinkedIn (la sesión se guarda en `~/.linkedin-mcp/`, **fuera del repo**):
-
-   ```powershell
-   # Opción A: abrir navegador para iniciar sesión manualmente (recomendado si usas 2FA/CAPTCHA)
-   .\scripts\linkedin-login.ps1
-
-   # Opción B: reutilizar la sesión de un navegador Chromium ya iniciado en local
-   .\scripts\linkedin-login.ps1 -ImportFromBrowser
-   ```
-
-4. Comprueba que todo está listo:
-
-   ```powershell
-   .\scripts\check-setup.ps1
-   ```
+| Trayectoria | Detalle | Periodo |
+| --- | --- | --- |
+| **Becario de Desarrollo de Software · VIEWNEXT** | HiveFive (Oracle SOA/OSB + JET → **Spring Boot + React**), Docker, Bruno, Figma, Scrum | Ene 2026 — May 2026 |
+| **Becario de Desarrollo de Software · VIEWNEXT** | Oracle JET, TypeScript, JavaScript, HTML5, CSS3, Node.js, Agile | Abr 2025 — May 2025 |
+| **Máster FP en IA y Big Data · CPIFP Alan Turing** | Curso de Especialización (600 h, Dual) | Oct 2026 — Jun 2027 |
+| **CFGS DAM · CPIFP Alan Turing** | Desarrollo de Aplicaciones Multiplataforma | Sept 2024 — Jun 2026 |
 
 ---
 
-## Cómo actualizar la versión fijada
+## Proyectos destacados
 
-La versión está fijada en `4.33.0` (sin autoactualización) para controlar cuándo se descarga código nuevo. Para actualizarla:
-
-1. Revisa las notas de la nueva versión en [releases de `stickerdaniel/linkedin-mcp-server`](https://github.com/stickerdaniel/linkedin-mcp-server/releases).
-2. Cambia `4.33.0` por la nueva versión en:
-   - `~/.gemini/config/mcp_config.json`
-   - `config/mcp_config.example.json`
-   - `scripts/linkedin-login.ps1`, `scripts/linkedin-status.ps1` y `scripts/check-setup.ps1` (o pásales `-Version <nueva>`).
-3. Reinicia Antigravity para que reconecte el servidor MCP.
+| Proyecto | Stack principal | Enlaces |
+| --- | --- | --- |
+| **Observatorio de Actividad Sísmica** | Kafka · PostgreSQL 17 · Docker Compose · Angular 20 · Three.js · Plotly | [Demo](https://observatorio-sismico-alvaro.netlify.app) · [Código](https://github.com/Almucero/Observatorio-Sismico) · [Vídeo](https://youtu.be/cgk_DfAwjEM) |
+| **Observatorio INE · Web con RAG** | FastAPI · Open WebUI · ChromaDB · BM25 · LLM local | [Código](https://github.com/Almucero/web-rag-crimenes) |
+| **GameSage (Intermodular 2º DAM)** | Angular SSR · Express · Kotlin · PostgreSQL / Prisma · Power BI | [Demo](https://gamingsage.vercel.app/) · [Código](https://github.com/Almucero/Proyecto-Intermodular) |
+| **ML: Juicios por Brujería en Europa** | Python · Scikit-learn · Pandas · Jupyter | [Código](https://github.com/Almucero/Proyecto-ML-brujeria) · [Vídeo](https://youtu.be/CFYIUxl0N8c) |
+| **Gestión de Tienda de Ordenadores** | Java (+5.000 líneas) · SQL Server · Docker | [Código](https://github.com/Almucero/Proyecto-Programacion) · [Vídeo](https://youtu.be/0hU-WBWde8E) |
 
 ---
 
-## Alternativa futura: API oficial de LinkedIn
+## Qué incluye este CV web
 
-Si en algún momento necesitas publicar posts de forma oficial (`w_member_social`) sin automatizar el navegador, puedes crear una app en el [LinkedIn Developer Portal](https://www.linkedin.com/developers/) y usar un servidor MCP basado en OAuth 2.0 (como `souravdasbiswas/linkedin-mcp-server` o `Dishant27/linkedin-mcp-server`).
+- **Bilingüe ES / EN** con detección automática del navegador y preferencia persistida.
+- **Modo claro / oscuro** adaptado a la preferencia del sistema.
+- **Exportación a PDF / A4** con hoja de estilos `@media print` optimizada desde el botón **PDF** (`Ctrl+P`).
+- **Portfolio y certificaciones filtrables** con enlaces directos a demos, repositorios, vídeos y credenciales verificadas (`Cambridge C1`, `OpenWebinars`, `VIEWNEXT`).
+
+### Vistas en tablet y móvil
+
+<table>
+  <tr>
+    <td align="center"><img src="preview-tablet.png" alt="Vista tablet" width="420" /><br/><sub>Tablet</sub></td>
+    <td align="center"><img src="preview-mobile.png" alt="Vista móvil" width="220" /><br/><sub>Móvil</sub></td>
+  </tr>
+</table>
