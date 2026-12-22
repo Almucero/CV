@@ -45,8 +45,7 @@
   --sticky-top: 1.5rem;
   --sidebar-w: 328px;
   --max-w: 1260px;
-  --nav-halo-solid: rgba(244, 246, 251, 0.92);
-  --nav-halo-mid: rgba(244, 246, 251, 0.58);
+  --nav-fade-rgb: 244, 246, 251;
 }
 
 [data-theme="dark"] {
@@ -79,8 +78,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.38);
   --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.48);
   --shadow-lg: 0 28px 70px -12px rgba(0, 0, 0, 0.68);
-  --nav-halo-solid: rgba(13, 17, 23, 0.92);
-  --nav-halo-mid: rgba(13, 17, 23, 0.58);
+  --nav-fade-rgb: 14, 19, 27;
 }
 
 @keyframes darkBorderFlow {
@@ -128,7 +126,11 @@
 }
 
 [data-theme="dark"] .section-nav {
-  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.68);
+}
+
+[data-theme="dark"] .nav-dock.is-scrolled .section-nav {
+  box-shadow: 0 16px 36px -4px rgba(3, 6, 10, 0.92);
 }
 
 [data-theme="dark"] .section-nav__link {
@@ -795,97 +797,53 @@ button {
   pointer-events: none;
 }
 
-/* Always-on upper shield (y = 0 .. bottom of nav + gentle 14px halo) */
-.nav-dock::before {
-  content: "";
+/* Smooth 2-axis feathered scroll dissolve cushion (above & 48px below nav; horizontally feathered so zero side cut, pure dark RGB in dark mode so zero white band) */
+.nav-halo {
   position: absolute;
-  left: -1.25rem;
-  right: -1.25rem;
+  left: -1.45rem;
+  right: -1.45rem;
   top: 0;
-  bottom: -0.9rem;
-  z-index: -1;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background: linear-gradient(
-    180deg,
-    var(--bg) 0%,
-    var(--bg) 68%,
-    var(--nav-halo-solid) 82%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    #000 0%,
-    #000 78%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    #000 0%,
-    #000 78%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* Deep progressive scroll blur + atmospheric fade cushion above & 52px below nav when scrolling */
-.nav-dock::after {
-  content: "";
-  position: absolute;
-  left: -1.25rem;
-  right: -1.25rem;
-  top: 0;
-  bottom: -3.25rem;
-  z-index: -1;
+  bottom: -3rem;
+  z-index: 1;
   opacity: 0;
   transition: opacity 0.22s ease;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   background: linear-gradient(
     180deg,
-    var(--bg) 0%,
-    var(--bg) 56%,
-    rgba(13, 17, 23, 0.94) 63%,
-    rgba(13, 17, 23, 0.72) 74%,
-    rgba(13, 17, 23, 0.36) 86%,
-    transparent 100%
+    rgba(var(--nav-fade-rgb), 1) 0%,
+    rgba(var(--nav-fade-rgb), 1) 56%,
+    rgba(var(--nav-fade-rgb), 0.9) 65%,
+    rgba(var(--nav-fade-rgb), 0.64) 77%,
+    rgba(var(--nav-fade-rgb), 0.28) 89%,
+    rgba(var(--nav-fade-rgb), 0) 100%
   );
   -webkit-mask-image: linear-gradient(
-    180deg,
-    #000 0%,
-    #000 60%,
-    rgba(0, 0, 0, 0.85) 70%,
-    rgba(0, 0, 0, 0.45) 83%,
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 0.72rem,
+    #000 1.45rem,
+    #000 calc(100% - 1.45rem),
+    rgba(0, 0, 0, 0.48) calc(100% - 0.72rem),
     transparent 100%
   );
   mask-image: linear-gradient(
-    180deg,
-    #000 0%,
-    #000 60%,
-    rgba(0, 0, 0, 0.85) 70%,
-    rgba(0, 0, 0, 0.45) 83%,
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 0.72rem,
+    #000 1.45rem,
+    #000 calc(100% - 1.45rem),
+    rgba(0, 0, 0, 0.48) calc(100% - 0.72rem),
     transparent 100%
   );
   pointer-events: none;
 }
 
-[data-theme="light"] .nav-dock::after {
-  background: linear-gradient(
-    180deg,
-    var(--bg) 0%,
-    var(--bg) 56%,
-    rgba(244, 246, 251, 0.94) 63%,
-    rgba(244, 246, 251, 0.72) 74%,
-    rgba(244, 246, 251, 0.36) 86%,
-    transparent 100%
-  );
-}
-
-.nav-dock.is-scrolled::after {
+.nav-dock.is-scrolled .nav-halo {
   opacity: 1;
 }
 
 .section-nav {
+  position: relative;
+  z-index: 2;
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -1710,10 +1668,23 @@ button {
     padding-top: 0.55rem;
   }
 
-  .nav-dock::before,
-  .nav-dock::after {
-    left: -0.75rem;
-    right: -0.75rem;
+  .nav-halo {
+    left: -0.9rem;
+    right: -0.9rem;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 0.9rem,
+      #000 calc(100% - 0.9rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 0.9rem,
+      #000 calc(100% - 0.9rem),
+      transparent 100%
+    );
   }
 
   .metrics-grid {
