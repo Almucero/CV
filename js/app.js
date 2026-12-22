@@ -515,6 +515,15 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeDrawer();
     });
+
+    const navDock = $(".nav-dock");
+    if (navDock) {
+      const syncNavScroll = () => {
+        navDock.classList.toggle("is-scrolled", window.scrollY > 6);
+      };
+      window.addEventListener("scroll", syncNavScroll, { passive: true });
+      syncNavScroll();
+    }
   }
 
   function init() {
