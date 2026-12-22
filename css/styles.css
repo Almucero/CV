@@ -1710,6 +1710,12 @@ button {
     padding-top: 0.55rem;
   }
 
+  .nav-dock::before,
+  .nav-dock::after {
+    left: -0.75rem;
+    right: -0.75rem;
+  }
+
   .metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
