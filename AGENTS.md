@@ -18,3 +18,6 @@ Este repositorio (`Almucero/CV`) es **público**. Reglas clave para agentes que 
 
 4. **Verificación**
    - Si una herramienta de LinkedIn falla por falta de sesión, indica al usuario ejecutar `scripts\linkedin-login.ps1` (o `--import-from-browser auto`) y comprobar con `scripts\linkedin-status.ps1`.
+
+5. **Sincronización con el perfil de GitHub (`Almucero/Almucero`)**
+   - Cuando se actualice información profesional o académica aquí (o desde LinkedIn) y deba reflejarse en el repositorio hermano `Almucero/Almucero`, **lee y respeta estrictamente su `AGENTS.md`**: su diseño, estructura, distribución, bordes animados (`#borderGrad`), proporciones y número de tarjetas son **inmutables**; solo debe actualizarse el texto, cifras, fechas o enlaces dentro de las tarjetas existentes (usando `scripts/build_stack.py` para el stack técnico).
