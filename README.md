@@ -2,8 +2,8 @@
 
 # Álvaro Jiménez Muñoz
 
-**Software Developer · Inteligencia Artificial & Big Data**  
-Málaga, España · DAM & Máster FP en IA y Big Data (`CPIFP Alan Turing`)
+**Desarrollador de Software · Inteligencia Artificial y Big Data**  
+Málaga, España · DAM y Máster FP en IA y Big Data (`CPIFP Alan Turing`)
 
 [![CV Web en vivo](https://img.shields.io/badge/CV%20Web-Ver%20en%20vivo-2563EB?style=for-the-badge&logo=githubpages&logoColor=white)](https://almucero.github.io/CV/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-almucero-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/almucero/)

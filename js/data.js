@@ -37,8 +37,8 @@ window.CV_DATA = {
       metaTitle: "Álvaro Jiménez Muñoz — Currículum",
       skipLink: "Saltar al contenido",
       status: "Málaga · Abierto a oportunidades",
-      role: "Software Developer · IA & Big Data",
-      tagline: "DAM · Máster FP IA y Big Data · Full-Stack & Datos",
+      role: "Desarrollador de Software · IA y Big Data",
+      tagline: "DAM · Máster FP IA y Big Data · Full-Stack y datos",
       emailBtn: "Contactar",
       copyEmail: "Copiar email",
       emailCopied: "Email copiado al portapapeles",
@@ -145,7 +145,7 @@ window.CV_DATA = {
       ],
       projectFilters: [
         { key: "all", label: "Todos" },
-        { key: "ai", label: "IA & Datos" },
+        { key: "ai", label: "IA y datos" },
         { key: "fullstack", label: "Full-Stack" },
         { key: "backend", label: "Backend / Java" },
       ],
@@ -169,7 +169,7 @@ window.CV_DATA = {
           id: "web-rag-ine",
           category: "ai",
           featured: true,
-          kicker: "RAG · LLM Local",
+          kicker: "RAG · LLM local",
           year: "2026",
           title: "Observatorio INE · Web con RAG",
           desc: "Aplicación web desacoplada con FastAPI, Open WebUI y LLM local (TextGen) sobre 205.500 registros oficiales del INE transformados en Markdown estructurado. Búsqueda híbrida (BM25 + embeddings multilingües) en ChromaDB con modos Con RAG y Sin RAG para reducir alucinaciones.",
@@ -228,7 +228,7 @@ window.CV_DATA = {
           year: "2026",
           title: "Laboratorios de IA y Big Data",
           desc: "Serie de repositorios prácticos del máster: sistema experto de control difuso en FuzzyCLIPS (Ejercicio-Galletas), detección de anomalías en clientes (Analisis-Gimnasio), clasificador de spam (Deteccion-Spam-IA) y cuadernos IABD con agentes/MCP.",
-          tags: ["FuzzyCLIPS", "Anomaly Detection", "NLP / Spam", "Python", "MCP"],
+          tags: ["FuzzyCLIPS", "Detección de anomalías", "NLP y spam", "Python", "MCP"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Ejercicio-Galletas", label: "FuzzyCLIPS" },
             { type: "repo", url: "https://github.com/Almucero/Analisis-Gimnasio", label: "Anomalías" },
@@ -273,23 +273,23 @@ window.CV_DATA = {
           items: ["Java", "Python", "TypeScript", "JavaScript", "Kotlin", "SQL", "C#", "HTML5", "CSS3"],
         },
         {
-          label: "Frontend & Móvil",
+          label: "Frontend y móvil",
           items: ["Angular", "React", "Oracle JET", "Three.js", "Android (Kotlin)", "Figma", "Streamlit"],
         },
         {
-          label: "Backend & APIs",
+          label: "Backend y APIs",
           items: ["Spring Boot", "FastAPI", "Node.js", "Express", "Oracle SOA / OSB", "REST / OpenAPI", "Bruno / Postman"],
         },
         {
-          label: "IA, ML & Big Data",
+          label: "IA, ML y Big Data",
           items: ["Scikit-learn", "TensorFlow", "Keras", "Pandas", "NumPy", "PySpark", "Hadoop", "Apache Kafka", "RAG / ChromaDB", "FuzzyCLIPS", "Power BI"],
         },
         {
-          label: "Bases de Datos",
+          label: "Bases de datos",
           items: ["PostgreSQL", "Supabase / NeonDB", "MySQL", "SQL Server", "MongoDB", "Cassandra", "Prisma"],
         },
         {
-          label: "Cloud, DevOps & Herramientas",
+          label: "Cloud, DevOps y herramientas",
           items: ["Docker", "Docker Compose", "AWS", "Azure", "Google Cloud", "Git / GitHub", "Linux", "Jira", "UML"],
         },
       ],
@@ -314,9 +314,9 @@ window.CV_DATA = {
       certFilters: [
         { key: "all", label: "Todas" },
         { key: "lang", label: "Idiomas" },
-        { key: "ai", label: "IA & Datos" },
-        { key: "dev", label: "Desarrollo & APIs" },
-        { key: "core", label: "Seguridad & Base" },
+        { key: "ai", label: "IA y datos" },
+        { key: "dev", label: "Desarrollo y APIs" },
+        { key: "core", label: "Seguridad y base" },
       ],
       certs: [
         {
@@ -614,7 +614,7 @@ window.CV_DATA = {
           year: "2026",
           title: "AI & Big Data Labs",
           desc: "Hands-on specialization labs: FuzzyCLIPS fuzzy-logic expert system (Ejercicio-Galletas), customer anomaly detection (Analisis-Gimnasio), spam classifier (Deteccion-Spam-IA), and IABD notebooks including agents/MCP.",
-          tags: ["FuzzyCLIPS", "Anomaly Detection", "NLP / Spam", "Python", "MCP"],
+          tags: ["FuzzyCLIPS", "Anomaly Detection", "NLP & Spam", "Python", "MCP"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Ejercicio-Galletas", label: "FuzzyCLIPS" },
             { type: "repo", url: "https://github.com/Almucero/Analisis-Gimnasio", label: "Anomalies" },
