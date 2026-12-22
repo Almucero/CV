@@ -1,0 +1,42 @@
+# Secrets, credentials and local MCP configs
+.env
+.env.*
+!.env.example
+*.local.json
+mcp_config.local.json
+secrets/
+*secret*
+*token*
+*.pem
+*.key
+*.pfx
+li_at*
+
+# LinkedIn browser sessions and exported data
+.linkedin-mcp/
+linkedin-profile/
+linkedin-export/
+*.cookies
+*.cookies.json
+*.session
+*.session.json
+
+# Private or sensitive local drafts (this repo is public)
+private/
+
+# Python / Node / tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+.vscode/
+.idea/
