@@ -503,6 +503,18 @@ button {
   background: var(--surface-alt);
 }
 
+.avatar-photo--dark {
+  display: none;
+}
+
+[data-theme="dark"] .avatar-photo--light {
+  display: none;
+}
+
+[data-theme="dark"] .avatar-photo--dark {
+  display: block;
+}
+
 .avatar-wrap.is-empty img {
   display: none;
 }
@@ -2001,6 +2013,14 @@ button {
   .avatar-wrap img,
   .avatar-fallback {
     border-radius: 8px;
+  }
+
+  .avatar-photo--light {
+    display: block !important;
+  }
+
+  .avatar-photo--dark {
+    display: none !important;
   }
 
   .identity__name {

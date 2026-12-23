@@ -12,7 +12,8 @@ Estas reglas son **obligatorias** para cualquier usuario o agente de IA en cualq
 | :--- | :--- | :--- |
 | `js/data.js` | **Fuente única de contenido** (`i18n.es` e `i18n.en`, idiomas, experiencias, proyectos, formación, stack, habilidades, intereses, certificaciones). | **SÍ** (manteniendo paridad exacta ES/EN). |
 | `assets/certificates/` | PDFs públicos de credenciales verificadas (sin datos sensibles). | **SÍ** (añadir/actualizar PDFs y enlazarlos en `js/data.js`). |
-| `assets/photo.jpg` | Retrato oficial (`900×900`, formato `1:1`, fondo liso claro). | Solo si el propietario aporta una nueva foto. |
+| `assets/photo.jpg` / `photo-dark.jpg` | Retrato oficial (`900×900`, `1:1`): fondo claro (modo claro y PDF) y fondo oscuro azulado (modo oscuro), mismo sujeto y encuadre. | Solo si el propietario aporta una nueva foto. |
+| `assets/favicon.svg` | Logotipo/favicon vectorial geométrico `AJ` (`viewBox="0 0 64 64"`, paleta azul/índigo sobre fondo oscuro). | **NO** (identidad visual congelada). |
 | `README.md` | Escaparate público breve para empresas (sin notas internas ni listas de tareas). | **SÍ** (solo tablas/cifras/resumen si cambia el contenido). |
 | `index.html` | Estructura DOM fija (barra móvil, sidebar con `CONTACTO` e `IDIOMAS`, `.nav-dock`, 6 secciones, drawer y toast). | Solo texto de filas de `CONTACTO` (si cambian email/teléfono/enlaces). |
 | `css/styles.css` | Sistema visual completo (temas claro/oscuro, bordes animados, ondas, progreso SVG, fades, responsive y `@media print` A4). | **NO** (diseño congelado). |
