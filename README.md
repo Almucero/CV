@@ -1,3 +1,10 @@
+<!--
+  INSTRUCCIONES PARA AGENTES Y MANTENIMIENTO (NO BORRAR):
+  Lee AGENTS.md (y .github/copilot-instructions.md / CLAUDE.md) antes de editar este repositorio.
+  Diseño, estructura de 6 secciones, estilos (css/styles.css), lógica/animaciones (js/app.js) y maquetación PDF A4 (2 páginas) están CONGELADOS.
+  En futuras actualizaciones (experiencia, estudios, proyectos, certificaciones o LinkedIn), cambia únicamente el contenido/datos en js/data.js (ES y EN), assets/certificates/ y las tablas de este README.
+  Repositorio público: nunca subas secretos, cookies, tokens, .env ni contenido de private/.
+-->
 <div align="center">
 
 # Álvaro Jiménez Muñoz

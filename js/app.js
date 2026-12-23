@@ -1,3 +1,7 @@
+/* ==========================================================================
+   Almucero/CV — Lógica e interacciones congeladas (ver AGENTS.md).
+   No modificar salvo petición explícita. Los datos del CV viven en js/data.js.
+   ========================================================================== */
 (() => {
   const LANG_KEY = "cv-lang";
   const THEME_KEY = "cv-theme";

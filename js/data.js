@@ -1,3 +1,9 @@
+/* ==========================================================================
+   Almucero/CV — Fuente principal de contenido editable (ver AGENTS.md).
+   Mantener paridad exacta entre i18n.es e i18n.en, evitar filas de 1 etiqueta
+   huérfana en projects/skills y conservar simetría 2x4 en softSkills/interests.
+   No incluir secretos ni datos privados (repositorio público).
+   ========================================================================== */
 window.CV_DATA = {
   email: "alvarokilor@gmail.com",
   phone: "+34 722 191 333",
