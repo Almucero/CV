@@ -620,6 +620,7 @@ button {
   border-color: var(--accent-border);
   background: var(--accent-soft);
   color: var(--accent-text);
+  transform: translateY(-1px);
 }
 
 .btn-print {
