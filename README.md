@@ -6,42 +6,55 @@
   Repositorio público: nunca subas secretos, cookies, tokens, .env ni contenido de private/.
 -->
 <!-- Header wave (local animated SVG, exact same palette/border/radius as Almucero/Almucero) -->
-<p align="center"><img width="100%" src="./assets/readme/header-cv.svg" alt="Álvaro Jiménez Muñoz — CV Web Interactivo · Desarrollador de Software · IA y Big Data" /></p>
+<p align="center"><img width="100%" src="./assets/readme/header-cv.svg" alt="CV Web Interactivo — Álvaro Jiménez Muñoz · HTML · CSS · JS Vanilla · GitHub Pages" /></p>
 
 <!-- Quick links rounded cards (full-width single clean row, zero whitespace inside <a>) -->
-<p align="center"><a href="https://almucero.github.io/CV/"><img width="19.16%" src="./assets/readme/badge-cv.svg" alt="CV Web en vivo" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero"><img width="19.16%" src="./assets/readme/badge-github.svg" alt="GitHub Almucero" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/almucero/"><img width="19.16%" src="./assets/readme/badge-linkedin.svg" alt="LinkedIn almucero" /></a>&nbsp;&nbsp;<a href="mailto:alvarokilor@gmail.com"><img width="19.16%" src="./assets/readme/badge-email.svg" alt="Email" /></a>&nbsp;&nbsp;<a href="https://almucero.github.io/CV/assets/certificates/cambridge-c1-advanced.pdf"><img width="19.16%" src="./assets/readme/badge-c1.svg" alt="Inglés C1 Cambridge" /></a></p>
+<p align="center"><a href="https://almucero.github.io/CV/"><img width="19.16%" src="./assets/readme/badge-live.svg" alt="Abrir CV en vivo" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero"><img width="19.16%" src="./assets/readme/badge-profile.svg" alt="Perfil de GitHub Almucero" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/almucero/"><img width="19.16%" src="./assets/readme/badge-linkedin.svg" alt="LinkedIn almucero" /></a>&nbsp;&nbsp;<a href="./AGENTS.md"><img width="19.16%" src="./assets/readme/badge-rules.svg" alt="Normas AGENTS.md" /></a>&nbsp;&nbsp;<a href="./docs/integraciones.md"><img width="19.16%" src="./assets/readme/badge-docs.svg" alt="Guía de integraciones" /></a></p>
 
 <br/>
 
 <!-- 01 · Vista previa -->
 <p align="center"><img width="100%" src="./assets/readme/sec-01-preview.svg" alt="01 · Vista previa" /></p>
-<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./preview-desktop.png" alt="Vista previa del CV web interactivo en escritorio (modo oscuro)" /></a><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir CV interactivo en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="https://almucero.github.io/CV/#certificaciones"><img width="49.45%" src="./assets/readme/btn-open-certs.svg" alt="Explorar las 12 certificaciones verificadas" /></a></p>
+<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./preview-desktop.png" alt="Vista previa del CV web interactivo en escritorio (modo oscuro)" /></a><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir web publicada en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="./js/data.js"><img width="49.45%" src="./assets/readme/btn-open-data.svg" alt="Ver fuente única de contenido en js/data.js" /></a></p>
 <p align="center"><img width="100%" src="./assets/readme/preview-responsive.png" alt="Vistas adicionales del CV web: modo claro en escritorio, tablet (834px) y móvil (390px)" /></p>
 
 <br/>
 
-<!-- 02 · Qué incluye este CV -->
-<p align="center"><img width="100%" src="./assets/readme/sec-02-features.svg" alt="02 · Qué incluye este CV" /></p>
-<p align="center"><img width="100%" src="./assets/readme/card-features.svg" alt="Características del CV web: bilingüe ES/EN deslizante, tema claro y oscuro con transición en onda circular y retrato adaptado, exportación PDF/A4 en 2 páginas, navegación fija con progreso SVG, drawer de detalle y filtros suaves, y web estática sin build step en GitHub Pages." /></p>
+<!-- 02 · Qué es y qué contiene -->
+<p align="center"><img width="100%" src="./assets/readme/sec-02-overview.svg" alt="02 · Qué es y qué contiene" /></p>
+<p align="center"><img width="100%" src="./assets/readme/card-about-repo.svg" alt="Aplicación web estática que aloja el CV interactivo bilingüe (ES/EN) de Álvaro Jiménez Muñoz en GitHub Pages desde main. Secciones: Perfil, Experiencia, Proyectos, Formación, Stack y Certificados. Tecnología: HTML5, CSS3, JavaScript Vanilla, SVG y GitHub Pages." /></p>
+<p align="center"><img width="100%" src="./assets/readme/card-features.svg" alt="Funcionalidades: bilingüe ES/EN deslizante, tema claro/oscuro con onda circular y doble retrato, exportación PDF/A4 en 2 páginas, navegación fija con progreso SVG, drawer/filtros suaves y despliegue directo en GitHub Pages." /></p>
 
 <br/>
 
-<!-- 03 · Trayectoria y formación -->
-<p align="center"><img width="100%" src="./assets/readme/sec-03-timeline.svg" alt="03 · Trayectoria y formación" /></p>
-<p align="center"><img width="100%" src="./assets/readme/card-timeline.svg" alt="Línea temporal de 4 etapas: Máster FP IA y Big Data (Oct 2026 – Jun 2027), Becario VIEWNEXT 2 estancias Dual (Abr–May 2025 y Ene–May 2026), CFGS DAM (Sep 2024 – Jun 2026), Bachillerato Tecnológico IES Ben al Jatib (Sep 2022 – Jun 2024)." /><br/><a href="https://github.com/Almucero/Dual-ViewNext-2DAM"><img width="49.45%" src="./assets/readme/btn-dual-2dam.svg" alt="Entregables Dual 2º DAM (VIEWNEXT 2026)" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero/Dual-ViewNext_1DAM"><img width="49.45%" src="./assets/readme/btn-dual-1dam.svg" alt="Entregables Dual 1º DAM (VIEWNEXT 2025)" /></a></p>
+<!-- 03 · Estructura y arquitectura -->
+<p align="center"><img width="100%" src="./assets/readme/sec-03-arch.svg" alt="03 · Estructura y arquitectura" /></p>
+<p align="center"><img width="100%" src="./assets/readme/card-architecture.svg" alt="Mapa del repositorio Almucero/CV: index.html, css/styles.css, js/data.js, js/app.js, assets/, config/ y scripts/, AGENTS.md y docs/, y private/ ignorado por gitignore." /><br/><a href="./AGENTS.md"><img width="49.45%" src="./assets/readme/btn-view-agents.svg" alt="Leer normas de mantenimiento en AGENTS.md" /></a>&nbsp;&nbsp;<a href="./docs/integraciones.md"><img width="49.45%" src="./assets/readme/btn-view-docs.svg" alt="Guía de GitHub y LinkedIn MCP en docs/integraciones.md" /></a></p>
 
 <br/>
 
-<!-- 04 · Proyectos destacados -->
-<p align="center"><img width="100%" src="./assets/readme/sec-04-projects.svg" alt="04 · Proyectos destacados" /></p>
-<p align="center"><a href="https://github.com/Almucero/Observatorio-Sismico"><img width="49.45%" src="./assets/readme/proj-sismico.svg" alt="Observatorio de Actividad Sísmica" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero/web-rag-crimenes"><img width="49.45%" src="./assets/readme/proj-ine.svg" alt="Observatorio INE · Web con RAG" /></a><br/><a href="https://observatorio-sismico-alvaro.netlify.app"><img width="16.14%" src="./assets/readme/btn-sismico-demo.svg" alt="Demo Sísmico" /></a>&nbsp;<a href="https://github.com/Almucero/Observatorio-Sismico"><img width="16.14%" src="./assets/readme/btn-sismico-code.svg" alt="Código Sísmico" /></a>&nbsp;<a href="https://youtu.be/cgk_DfAwjEM"><img width="16.14%" src="./assets/readme/btn-sismico-video.svg" alt="Defensa Sísmico" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero/web-rag-crimenes"><img width="49.45%" src="./assets/readme/btn-ine-code.svg" alt="Código Observatorio INE RAG" /></a></p>
+<!-- 04 · Cómo ejecutarlo y actualizarlo -->
+<p align="center"><img width="100%" src="./assets/readme/sec-04-usage.svg" alt="04 · Cómo ejecutarlo y actualizarlo" /></p>
+<p align="center"><img width="100%" src="./assets/readme/card-run.svg" alt="Comandos para clonar, servir en local en localhost:8080, exportar a PDF/A4, actualizar js/data.js y comprobar el entorno con scripts/check-setup.ps1." /></p>
 
-<p align="center"><a href="https://github.com/Almucero/Proyecto-Intermodular"><img width="49.45%" src="./assets/readme/proj-gamesage.svg" alt="GameSage — Intermodular 2º DAM" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero/Proyecto-ML-brujeria"><img width="49.45%" src="./assets/readme/proj-ml.svg" alt="ML: Juicios por Brujería en Europa" /></a><br/><a href="https://gamingsage.vercel.app/"><img width="24.47%" src="./assets/readme/btn-gs-demo.svg" alt="Demo GameSage" /></a>&nbsp;<a href="https://github.com/Almucero/Proyecto-Intermodular"><img width="24.47%" src="./assets/readme/btn-gs-code.svg" alt="Código GameSage" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero/Proyecto-ML-brujeria"><img width="24.47%" src="./assets/readme/btn-ml-code.svg" alt="Código ML Brujería" /></a>&nbsp;<a href="https://youtu.be/CFYIUxl0N8c"><img width="24.47%" src="./assets/readme/btn-ml-video.svg" alt="Presentación ML Brujería" /></a></p>
+<details>
+<summary>Ver comandos copiables (ejecución local y comprobación)</summary>
 
-<p align="center"><a href="https://github.com/Almucero/Proyecto-Programacion"><img width="49.45%" src="./assets/readme/proj-java.svg" alt="Gestión de Tienda de Ordenadores (Java)" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero/IABD"><img width="49.45%" src="./assets/readme/proj-labs.svg" alt="Laboratorios de IA y Big Data" /></a><br/><a href="https://github.com/Almucero/Proyecto-Programacion"><img width="24.47%" src="./assets/readme/btn-java-code.svg" alt="Código Tienda Java" /></a>&nbsp;<a href="https://youtu.be/0hU-WBWde8E"><img width="24.47%" src="./assets/readme/btn-java-video.svg" alt="Demo vídeo Tienda Java" /></a>&nbsp;&nbsp;<a href="https://github.com/Almucero/Ejercicio-Galletas"><img width="16.14%" src="./assets/readme/btn-labs-fuzzy.svg" alt="FuzzyCLIPS" /></a>&nbsp;<a href="https://github.com/Almucero/Analisis-Gimnasio"><img width="16.14%" src="./assets/readme/btn-labs-anomalias.svg" alt="Anomalías" /></a>&nbsp;<a href="https://github.com/Almucero/Deteccion-Spam-IA"><img width="16.14%" src="./assets/readme/btn-labs-spam.svg" alt="Spam NLP" /></a></p>
+```bash
+# Clonar y servir en local (sin build step ni dependencias)
+git clone https://github.com/Almucero/CV.git && cd CV
+python -m http.server 8080    # alternativa: npx serve .
+```
+
+```powershell
+# Comprobar entorno local (Git, gh CLI y LinkedIn MCP en Windows)
+.\scripts\check-setup.ps1
+```
+
+</details>
 
 <br/>
 
-<!-- 05 · Certificaciones verificadas -->
-<p align="center"><img width="100%" src="./assets/readme/sec-05-certs.svg" alt="05 · Certificaciones verificadas" /></p>
-<p align="center"><a href="https://almucero.github.io/CV/#certificaciones"><img width="100%" src="./assets/readme/card-certs.svg" alt="Certificaciones clave: Cambridge C1 Advanced (ID C7489188), OpenAPI e Introducción a servicios web (VIEWNEXT 2026), MongoDB, Cassandra y JS Fundamentals (OpenWebinars 2025), IA Generativa, Prompting, JS MOD-074, Seguridad, PRL y Gestión Ambiental (VIEWNEXT 2025)." /></a></p>
+<!-- 05 · Normas de mantenimiento y seguridad -->
+<p align="center"><img width="100%" src="./assets/readme/sec-05-rules.svg" alt="05 · Normas de mantenimiento y seguridad" /></p>
+<p align="center"><a href="./AGENTS.md"><img width="100%" src="./assets/readme/card-rules.svg" alt="Normas de mantenimiento y seguridad: diseño congelado, privacidad y secretos en repositorio público, verificación previa (consola, CSS1Compat, responsive y PDF A4 de 2 páginas) y reglas multi-IDE e integraciones." /></a></p>
