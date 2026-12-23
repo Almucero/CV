@@ -15,8 +15,8 @@
 
 <!-- 01 · Vista previa -->
 <p align="center"><img width="100%" src="./assets/readme/sec-01-preview.svg" alt="01 · Vista previa" /></p>
-<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./preview-desktop.png" alt="Vista previa del CV web interactivo en escritorio (modo oscuro)" /></a><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir web publicada en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="./js/data.js"><img width="49.45%" src="./assets/readme/btn-open-data.svg" alt="Ver fuente única de contenido en js/data.js" /></a></p>
-<p align="center"><img width="100%" src="./assets/readme/preview-responsive.png" alt="Vistas adicionales del CV web: modo claro en escritorio, tablet (834px) y móvil (390px)" /></p>
+<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./assets/readme/preview-desktop-card.png" alt="Vista previa del CV web interactivo en escritorio (modo oscuro, 1440px)" /></a></p>
+<p align="center"><img width="100%" src="./assets/readme/preview-responsive.png" alt="Vistas adicionales del CV web: modo claro en escritorio, tablet (834px) y móvil (390px)" /><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir web publicada en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="./js/data.js"><img width="49.45%" src="./assets/readme/btn-open-data.svg" alt="Ver fuente única de contenido en js/data.js" /></a></p>
 
 <br/>
 
@@ -35,10 +35,8 @@
 
 <!-- 04 · Cómo ejecutarlo y actualizarlo -->
 <p align="center"><img width="100%" src="./assets/readme/sec-04-usage.svg" alt="04 · Cómo ejecutarlo y actualizarlo" /></p>
-<p align="center"><img width="100%" src="./assets/readme/card-run.svg" alt="Comandos para clonar, servir en local en localhost:8080, exportar a PDF/A4, actualizar js/data.js y comprobar el entorno con scripts/check-setup.ps1." /></p>
-
 <details>
-<summary>Ver comandos copiables (ejecución local y comprobación)</summary>
+<summary><img width="100%" src="./assets/readme/card-run.svg" alt="Comandos para clonar, servir en local en localhost:8080, exportar a PDF/A4, actualizar js/data.js y comprobar el entorno con scripts/check-setup.ps1. Clic para desplegar comandos copiables." /></summary>
 
 ```bash
 # Clonar y servir en local (sin build step ni dependencias)
