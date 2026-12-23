@@ -15,7 +15,7 @@
 
 <!-- 01 · Vista previa -->
 <p align="center"><img width="100%" src="./assets/readme/sec-01-preview.svg" alt="01 · Vista previa" /></p>
-<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./assets/readme/preview-desktop-card.png" alt="Vista previa del CV web interactivo en escritorio (modo oscuro, 1440px)" /></a><br/><img width="100%" src="./assets/readme/preview-responsive.png" alt="Vistas adicionales del CV web: modo claro en escritorio, tablet (834px) y móvil (390px)" /><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir web publicada en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="./js/data.js"><img width="49.45%" src="./assets/readme/btn-open-data.svg" alt="Ver fuente única de contenido en js/data.js" /></a></p>
+<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./assets/readme/preview-showcase.png" alt="Vistas previas del CV web: escritorio en modo oscuro (1440px), modo claro, tablet (834px) y móvil (390px)" /></a><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir web publicada en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="./js/data.js"><img width="49.45%" src="./assets/readme/btn-open-data.svg" alt="Ver fuente única de contenido en js/data.js" /></a></p>
 
 <br/>
 

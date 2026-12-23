@@ -14,7 +14,7 @@ Estas reglas son **obligatorias** para cualquier usuario o agente de IA en cualq
 | `assets/certificates/` | PDFs públicos de credenciales verificadas (sin datos sensibles). | **SÍ** (añadir/actualizar PDFs y enlazarlos en `js/data.js`). |
 | `assets/photo.jpg` / `photo-dark.jpg` | Retrato oficial (`900×900`, `1:1`): fondo claro (modo claro y PDF) y fondo oscuro azulado (modo oscuro), mismo sujeto y encuadre. | Solo si el propietario aporta una nueva foto. |
 | `assets/favicon.svg` | Logotipo/favicon vectorial geométrico `AJ` (`viewBox="0 0 64 64"`, paleta azul/índigo sobre fondo oscuro). | **NO** (identidad visual congelada). |
-| `assets/readme/` | SVGs animados (paleta y bordes `#borderGrad` de `Almucero/Almucero`) y galería compuesta `preview-responsive.png` del escaparate `README.md`. | **SÍ** (solo texto/cifras/enlaces si cambia el contenido). |
+| `assets/readme/` | SVGs animados (paleta y bordes `#borderGrad` de `Almucero/Almucero`) y galería compuesta `preview-showcase.png` del escaparate `README.md`. | **SÍ** (solo texto/cifras/enlaces si cambia el contenido). |
 | `preview-desktop.png`, `preview-tablet.png`, `preview-mobile.png` | Capturas actualizadas del CV web (`preview-desktop.png` se usa también como `og:image`). | **SÍ** (regenerar solo cuando cambie el contenido visible). |
 | `README.md` | Escaparate público visual sincronizado en estilo con `Almucero/Almucero` (sin notas internas ni listas de tareas). | **SÍ** (solo texto/enlaces/cifras si cambia el contenido). |
 | `index.html` | Estructura DOM fija (barra móvil, sidebar con `CONTACTO` e `IDIOMAS`, `.nav-dock`, 6 secciones, drawer y toast). | Solo texto de filas de `CONTACTO` (si cambian email/teléfono/enlaces). |
