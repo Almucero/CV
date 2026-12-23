@@ -295,8 +295,8 @@ window.CV_DATA = {
         },
       ],
       softSkills: [
-        "Organización y atención al detalle",
-        "Trabajo en equipo ágil (Scrum)",
+        "Organización y detalle",
+        "Equipo ágil (Scrum)",
         "Resolución de problemas",
         "Pensamiento analítico",
         "Aprendizaje continuo",
@@ -327,7 +327,7 @@ window.CV_DATA = {
           issuer: "Cambridge University Press & Assessment",
           date: "Jun 2024",
           meta: "ID: C7489188",
-          url: null,
+          url: "./assets/certificates/cambridge-c1-advanced.pdf",
         },
         {
           category: "dev",
@@ -676,7 +676,7 @@ window.CV_DATA = {
         },
       ],
       softSkills: [
-        "Organization & attention to detail",
+        "Organization & detail",
         "Agile teamwork (Scrum)",
         "Problem solving",
         "Analytical thinking",
@@ -708,7 +708,7 @@ window.CV_DATA = {
           issuer: "Cambridge University Press & Assessment",
           date: "Jun 2024",
           meta: "ID: C7489188",
-          url: null,
+          url: "./assets/certificates/cambridge-c1-advanced.pdf",
         },
         {
           category: "dev",

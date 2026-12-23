@@ -1271,8 +1271,8 @@ button {
 }
 
 .soft-card .chip-group .chip {
-  font-size: 0.72rem;
-  padding: 0.3rem 0.44rem;
+  font-size: 0.76rem;
+  padding: 0.32rem 0.55rem;
   white-space: nowrap;
 }
 
@@ -1295,7 +1295,7 @@ button {
   font-size: 0.79rem;
   font-weight: 500;
   padding: 0.32rem 0.68rem;
-  border-radius: 999px;
+  border-radius: 6px;
 }
 
 .chip--accent {
@@ -1586,6 +1586,17 @@ button {
   margin-top: auto;
   padding-top: 0.45rem;
   font-size: 0.78rem;
+}
+
+.cert-card__badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cert-card__date {
+  color: var(--muted);
 }
 
 /* ==========================================================================
@@ -2224,6 +2235,10 @@ button {
 
   .cert-card__meta {
     padding-top: 2pt;
+  }
+
+  .cert-card__badges {
+    gap: 2pt;
   }
 
   .chip-group {

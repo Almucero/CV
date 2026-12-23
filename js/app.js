@@ -231,11 +231,13 @@
       <article class="cert-card ${c.highlight ? "is-highlight" : ""}">
         <div class="cert-card__head">
           <h3 class="cert-card__title">${escapeHtml(c.title)}</h3>
-          <span class="date-pill">${escapeHtml(c.date)}</span>
         </div>
         <p class="cert-card__issuer">${escapeHtml(c.issuer)}</p>
         <div class="cert-card__meta">
-          <span class="chip ${c.highlight ? "chip--amber" : ""}">${escapeHtml(c.meta)}</span>
+          <div class="cert-card__badges">
+            <span class="chip ${c.highlight ? "chip--amber" : ""}">${escapeHtml(c.meta)}</span>
+            <span class="chip cert-card__date">${escapeHtml(c.date)}</span>
+          </div>
           ${
             c.url
               ? `<a class="text-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">${escapeHtml(d.viewCredential)}${ICONS.ext}</a>`
