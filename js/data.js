@@ -221,7 +221,7 @@ window.CV_DATA = {
           year: "2025",
           title: "Gestión de Tienda de Ordenadores",
           desc: "Aplicación completa de consola para clientes y administradores con más de 5.000 líneas de Java conectada a una base de datos SQL Server (+1.000 líneas SQL) desplegada en Docker para portabilidad inmediata.",
-          tags: ["Java", "SQL Server", "JDBC", "Docker", "POO"],
+          tags: ["Java", "SQL Server", "T-SQL", "JDBC", "Docker", "POO", "CRUD", "Autenticación", "Consola CLI"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Proyecto-Programacion", label: "Código" },
             { type: "video", url: "https://youtu.be/0hU-WBWde8E", label: "Demo vídeo" },
@@ -610,7 +610,7 @@ window.CV_DATA = {
           year: "2025",
           title: "Computer Store Management System",
           desc: "Full CLI store management system for customers and admins with 5,000+ lines of Java connected to a Dockerized SQL Server database (1,000+ SQL lines) for instant portable deployment.",
-          tags: ["Java", "SQL Server", "JDBC", "Docker", "OOP"],
+          tags: ["Java", "SQL Server", "T-SQL", "JDBC", "Docker", "OOP", "CRUD", "Auth & Roles", "CLI App"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Proyecto-Programacion", label: "Code" },
             { type: "video", url: "https://youtu.be/0hU-WBWde8E", label: "Demo video" },
