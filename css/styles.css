@@ -133,21 +133,27 @@
   box-shadow: 0 16px 36px -4px rgba(3, 6, 10, 0.92);
 }
 
+[data-theme="dark"] .section-nav__indicator {
+  background: #20497d;
+  border-color: rgba(86, 143, 209, 0.62);
+  box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.4);
+}
+
 [data-theme="dark"] .section-nav__link {
   color: var(--ink-secondary);
 }
 
-[data-theme="dark"] .section-nav__link:hover {
+[data-theme="dark"] .section-nav__link:hover:not(.is-active) {
   color: var(--ink);
   background: rgba(77, 136, 204, 0.14);
   border-color: rgba(86, 143, 209, 0.34);
 }
 
 [data-theme="dark"] .section-nav__link.is-active {
-  background: #20497d;
-  border-color: rgba(86, 143, 209, 0.62);
+  background: transparent;
+  border-color: transparent;
   color: #f0f6fc;
-  box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
 }
 
 [data-theme="dark"] .section-index {
@@ -797,23 +803,38 @@ button {
   pointer-events: none;
 }
 
-/* Smooth 2-axis feathered scroll dissolve cushion (above & 48px below nav; horizontally feathered so zero side cut, pure dark RGB in dark mode so zero white band) */
+/* Always-on 0ms upper shield: uses exact same fixed viewport radial-gradient as body so 0 RGB difference (no side cut) while blocking scrolled content above nav and around its corners even on instant flicks */
+.nav-shield {
+  position: absolute;
+  top: 0;
+  bottom: 1px;
+  left: -0.9rem;
+  right: -0.9rem;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 65% 45% at 0% 0%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 100% 10%, var(--bg-glow-2), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  pointer-events: none;
+}
+
+/* Lower scroll fade apron below nav (horizontally feathered so zero side cut, dark RGB in dark mode) */
 .nav-halo {
   position: absolute;
   left: -1.45rem;
   right: -1.45rem;
-  top: 0;
+  top: calc(var(--sticky-top) + 1.4rem);
   bottom: -3rem;
   z-index: 1;
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.08s linear;
   background: linear-gradient(
     180deg,
     rgba(var(--nav-fade-rgb), 1) 0%,
-    rgba(var(--nav-fade-rgb), 1) 56%,
-    rgba(var(--nav-fade-rgb), 0.9) 65%,
-    rgba(var(--nav-fade-rgb), 0.64) 77%,
-    rgba(var(--nav-fade-rgb), 0.28) 89%,
+    rgba(var(--nav-fade-rgb), 0.92) 34%,
+    rgba(var(--nav-fade-rgb), 0.64) 60%,
+    rgba(var(--nav-fade-rgb), 0.26) 82%,
     rgba(var(--nav-fade-rgb), 0) 100%
   );
   -webkit-mask-image: linear-gradient(
@@ -861,7 +882,34 @@ button {
   display: none;
 }
 
+.section-nav__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--ind-w, 0px);
+  height: var(--ind-h, 0px);
+  transform: translate3d(var(--ind-x, 0px), var(--ind-y, 0px), 0);
+  border-radius: calc(var(--radius-lg) - 6px);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.section-nav__indicator.is-ready {
+  opacity: 1;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.2s ease;
+}
+
 .section-nav__link {
+  position: relative;
+  z-index: 1;
   flex: 1 0 auto;
   text-align: center;
   padding: 0.5rem 0.9rem;
@@ -872,10 +920,10 @@ button {
   font-weight: 600;
   color: var(--ink-secondary);
   white-space: nowrap;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.22s ease;
 }
 
-.section-nav__link:hover {
+.section-nav__link:hover:not(.is-active) {
   color: var(--ink);
   background: var(--surface-alt);
   border-color: var(--border);
@@ -883,10 +931,9 @@ button {
 
 .section-nav__link.is-active {
   color: #ffffff;
-  background: var(--accent);
-  border-color: var(--accent);
-  font-weight: 700;
-  box-shadow: var(--shadow-sm);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 /* Common Card & Section Header */
@@ -1218,12 +1265,32 @@ button {
   color: #fff;
 }
 
+@keyframes filterCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.is-filter-animating {
+  overflow-anchor: none;
+}
+
+.is-filter-animating > article {
+  animation: filterCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* ==========================================================================
    03 · Projects Grid
    ========================================================================== */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 1rem;
 }
 
@@ -1388,6 +1455,7 @@ button {
 .certs-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 0.85rem;
 }
 
@@ -1669,6 +1737,7 @@ button {
   }
 
   .nav-halo {
+    top: 1.5rem;
     left: -0.9rem;
     right: -0.9rem;
     -webkit-mask-image: linear-gradient(
@@ -2045,6 +2114,12 @@ button {
 
   .inline-actions {
     font-size: 6.4pt;
+  }
+
+  .projects-grid,
+  .certs-grid {
+    height: auto !important;
+    overflow: visible !important;
   }
 
   .projects-grid {
