@@ -1933,22 +1933,6 @@ button {
     display: none;
   }
 
-  .identity {
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .identity__name {
-    font-size: 1.56rem;
-  }
-
-  .avatar-wrap {
-    width: 148px;
-    height: 148px;
-    aspect-ratio: 1 / 1;
-  }
-
   .nav-dock {
     top: 3.3rem;
     margin-top: 0;
@@ -2043,6 +2027,63 @@ button {
       #000 calc(100% - 0.9rem),
       transparent 100%
     );
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1040px) {
+  .sidebar__card {
+    padding: 1.2rem 1.35rem;
+    display: grid;
+    grid-template-columns: minmax(232px, 262px) minmax(0, 1fr);
+    gap: 0.72rem 1.35rem;
+    align-items: start;
+  }
+
+  .identity {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+    gap: 0.65rem;
+  }
+
+  .avatar-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 0.98;
+  }
+
+  .identity__name {
+    font-size: 1.34rem;
+  }
+
+  .identity__role {
+    font-size: 0.81rem;
+    line-height: 1.35;
+  }
+
+  .sidebar__divider--contact {
+    display: none;
+  }
+
+  .sidebar__section--contact {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sidebar__divider:not(.sidebar__divider--contact) {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0.05rem 0;
+  }
+
+  .sidebar__section:not(.sidebar__section--contact) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .lang-bars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.15rem;
   }
 }
 
