@@ -36,6 +36,7 @@
 <p align="center"><a name="comandos"><img width="100%" src="./assets/readme/card-run-v3.svg" alt="Comandos para clonar, servir en local en localhost:8080, exportar a PDF/A4, actualizar js/data.js y comprobar el entorno con scripts/check-setup.ps1." /></a></p>
 <details>
 <summary><strong>Comandos copiables</strong></summary>
+<br/>
 
 ```bash
 # Clonar y servir en local (sin build step ni dependencias)
