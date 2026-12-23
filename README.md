@@ -33,8 +33,9 @@
 
 <!-- 04 · Cómo ejecutarlo y actualizarlo -->
 <p align="center"><a name="uso-local"><img width="100%" src="./assets/readme/sec-04-usage.svg" alt="04 · Cómo ejecutarlo y actualizarlo" /></a></p>
+<p align="center"><a name="comandos"><img width="100%" src="./assets/readme/card-run-v3.svg" alt="Comandos para clonar, servir en local en localhost:8080, exportar a PDF/A4, actualizar js/data.js y comprobar el entorno con scripts/check-setup.ps1." /></a></p>
 <details>
-<summary><strong>Comandos copiables</strong><br/><a name="comandos"><img width="100%" src="./assets/readme/card-run-v2.svg" alt="Comandos para clonar, servir en local en localhost:8080, exportar a PDF/A4, actualizar js/data.js y comprobar el entorno con scripts/check-setup.ps1. Clic para desplegar comandos copiables." /></a></summary>
+<summary><strong>Comandos copiables</strong></summary>
 
 ```bash
 # Clonar y servir en local (sin build step ni dependencias)
