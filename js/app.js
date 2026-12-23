@@ -68,20 +68,6 @@
       .join("");
   }
 
-  function renderMetrics(d) {
-    const el = $("#metrics-grid");
-    if (!el) return;
-    el.innerHTML = d.metrics
-      .map(
-        (m) => `
-      <div class="metric">
-        <span class="metric__value">${escapeHtml(m.value)}</span>
-        <span class="metric__label">${escapeHtml(m.label)}</span>
-      </div>`
-      )
-      .join("");
-  }
-
   function renderExperience(d) {
     const el = $("#experience-list");
     if (!el) return;
@@ -518,7 +504,6 @@
     if (footerCopy) footerCopy.textContent = d.footerCopy;
 
     renderLanguages();
-    renderMetrics(d);
     renderExperience(d);
     renderProjectFilters(d);
     renderProjects(d);
