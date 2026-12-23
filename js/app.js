@@ -378,6 +378,16 @@
     group.style.opacity = ratio > 0.002 ? "1" : "0";
     group.style.setProperty("--scroll-p", ratio.toFixed(4));
 
+    const navDock = $(".nav-dock");
+    if (navDock) {
+      navDock.classList.toggle("is-scrolled", window.scrollY > 4);
+      const navHalo = $(".nav-halo", navDock);
+      if (navHalo) {
+        const topFade = Math.min(1, Math.max(0, (window.scrollY - 4) / 32));
+        navHalo.style.opacity = topFade.toFixed(3);
+      }
+    }
+
     const bottomFade = $("#bottom-fade");
     if (bottomFade) {
       const remaining = Math.max(
@@ -793,12 +803,24 @@
         return;
       }
 
-      const navLink = e.target.closest(".section-nav__link");
-      if (navLink) {
-        const hash = navLink.getAttribute("href");
+      const topLink = e.target.closest(".mobile-bar__brand, .section-nav__link");
+      if (topLink) {
+        const hash = topLink.getAttribute("href");
         if (hash && hash.startsWith("#")) {
-          state.navClickLockUntil = performance.now() + 850;
-          setActiveNav(hash);
+          if (hash === "#perfil") {
+            e.preventDefault();
+            state.navClickLockUntil = performance.now() + 850;
+            setActiveNav("#perfil");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window.location.hash) {
+              try {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+              } catch {}
+            }
+          } else if (topLink.classList.contains("section-nav__link")) {
+            state.navClickLockUntil = performance.now() + 850;
+            setActiveNav(hash);
+          }
         }
         return;
       }
@@ -835,23 +857,41 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeDrawer();
     });
+  }
 
-    const navDock = $(".nav-dock");
-    if (navDock) {
-      const syncNavScroll = () => {
-        navDock.classList.toggle("is-scrolled", window.scrollY > 1);
-      };
-      window.addEventListener("scroll", syncNavScroll, { passive: true });
-      syncNavScroll();
+  function ensureTopOnLoad() {
+    const hash = window.location.hash;
+    if (!hash || hash === "#perfil") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (hash === "#perfil") {
+        try {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch {}
+      }
     }
+  }
+
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
   }
 
   function init() {
     applyLang(detectLang(), true);
+    ensureTopOnLoad();
     setupPhotoFallback();
     setupObservers();
     bindEvents();
+    syncScrollProgress();
   }
+
+  window.addEventListener("load", () => {
+    ensureTopOnLoad();
+    syncScrollProgress();
+  });
+  window.addEventListener("pageshow", () => {
+    ensureTopOnLoad();
+    syncScrollProgress();
+  });
 
   document.addEventListener("DOMContentLoaded", init);
 })();

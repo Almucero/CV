@@ -282,7 +282,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.4rem;
+  scroll-padding-top: 7.2rem;
   -webkit-text-size-adjust: 100%;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -903,7 +903,6 @@ button {
   bottom: -3.5rem;
   z-index: 1;
   opacity: 0;
-  transition: opacity 0.08s linear;
   background: linear-gradient(
     180deg,
     rgba(var(--nav-fade-rgb), 1) 0%,
@@ -933,10 +932,6 @@ button {
     transparent 100%
   );
   pointer-events: none;
-}
-
-.nav-dock.is-scrolled .nav-halo {
-  opacity: 1;
 }
 
 /* Subtle bottom viewport scroll fade on the right content column (less intense than top nav-halo) */
