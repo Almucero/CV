@@ -5,7 +5,6 @@
 
   const state = {
     lang: "es",
-    projectFilter: "all",
     certFilter: "all",
     lastTrigger: null,
     navClickLockUntil: 0,
@@ -113,31 +112,11 @@
     return ICONS.code;
   }
 
-  function renderProjectFilters(d) {
-    const el = $("#project-filters");
-    if (!el) return;
-    el.innerHTML = d.projectFilters
-      .map(
-        (f) => `
-      <button
-        type="button"
-        class="filter-pill"
-        data-project-filter="${escapeHtml(f.key)}"
-        aria-pressed="${String(state.projectFilter === f.key)}"
-      >${escapeHtml(f.label)}</button>`
-      )
-      .join("");
-  }
-
   function renderProjects(d) {
     const el = $("#projects-list");
     if (!el) return;
-    const items =
-      state.projectFilter === "all"
-        ? d.projects
-        : d.projects.filter((p) => p.category === state.projectFilter);
 
-    el.innerHTML = items
+    el.innerHTML = d.projects
       .map(
         (p) => `
       <article class="project-card ${p.featured ? "is-featured" : ""}">
@@ -198,7 +177,6 @@
         <article class="skill-card">
           <h3 class="skill-card__title">
             <span>${escapeHtml(g.label)}</span>
-            <span class="chip">${g.items.length}</span>
           </h3>
           <div class="chip-group">
             ${g.items.map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join("")}
@@ -505,7 +483,6 @@
 
     renderLanguages();
     renderExperience(d);
-    renderProjectFilters(d);
     renderProjects(d);
     renderEducation(d);
     renderSkills(d);
@@ -516,13 +493,63 @@
     syncScrollProgress();
   }
 
-  function toggleTheme() {
+  function toggleTheme(triggerEl) {
     const html = document.documentElement;
     const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {}
+    const apply = () => {
+      html.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {}
+    };
+
+    if (triggerEl) {
+      triggerEl.classList.remove("is-theme-switching");
+      void triggerEl.offsetWidth;
+      triggerEl.classList.add("is-theme-switching");
+      setTimeout(() => triggerEl.classList.remove("is-theme-switching"), 440);
+    }
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      apply();
+      return;
+    }
+
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    if (triggerEl) {
+      const rect = triggerEl.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+    }
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(apply);
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => {});
   }
 
   let toastTimer = null;
@@ -760,15 +787,6 @@
         return;
       }
 
-      const projFilter = e.target.closest("[data-project-filter]");
-      if (projFilter) {
-        if (state.projectFilter === projFilter.dataset.projectFilter) return;
-        state.projectFilter = projFilter.dataset.projectFilter;
-        renderProjectFilters(data());
-        animateFilterRender($("#projects-list"), () => renderProjects(data()));
-        return;
-      }
-
       const certFilter = e.target.closest("[data-cert-filter]");
       if (certFilter) {
         if (state.certFilter === certFilter.dataset.certFilter) return;
@@ -787,7 +805,7 @@
       const actionBtn = e.target.closest("[data-action]");
       if (actionBtn) {
         const action = actionBtn.dataset.action;
-        if (action === "theme") toggleTheme();
+        if (action === "theme") toggleTheme(actionBtn);
         else if (action === "print") window.print();
         else if (action === "copy-email") copyEmail();
         return;

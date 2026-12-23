@@ -356,6 +356,30 @@ button {
   top: 1rem;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes themeIconPop {
+  0% { transform: rotate(-28deg) scale(0.84); }
+  60% { transform: rotate(10deg) scale(1.08); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.icon-btn.is-theme-switching svg {
+  animation: themeIconPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Icons */
 .icon {
   width: 16px;
@@ -1231,6 +1255,25 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 0.38rem;
+}
+
+.skill-card .chip-group .chip,
+.project-card .chip-group .chip,
+.soft-card .chip-group .chip {
+  flex: 1 1 auto;
+  justify-content: center;
+  text-align: center;
+}
+
+.soft-card .chip-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.soft-card .chip-group .chip {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.44rem;
+  white-space: nowrap;
 }
 
 .chip {

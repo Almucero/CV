@@ -174,7 +174,7 @@ window.CV_DATA = {
           year: "2026",
           title: "Observatorio INE · Web con RAG",
           desc: "Aplicación web desacoplada con FastAPI, Open WebUI y LLM local (TextGen) sobre 205.500 registros oficiales del INE transformados en Markdown estructurado. Búsqueda híbrida (BM25 + embeddings multilingües) en ChromaDB con modos Con RAG y Sin RAG para reducir alucinaciones.",
-          tags: ["FastAPI", "RAG", "Open WebUI", "ChromaDB", "BM25", "Python"],
+          tags: ["FastAPI", "Python", "RAG", "ChromaDB", "Open WebUI", "BM25", "Embeddings", "LLM local"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/web-rag-crimenes", label: "Código" },
           ],
@@ -187,7 +187,7 @@ window.CV_DATA = {
           year: "2026",
           title: "GameSage — Tienda Digital con IA",
           desc: "Plataforma completa de claves digitales con web SSR en Angular y API REST Express unificadas, app móvil Android en Kotlin, PostgreSQL con Prisma/NeonDB, diseño en Figma, cuadro de mando Power BI y asistente conversacional de recomendación.",
-          tags: ["Angular SSR", "Express", "Kotlin", "PostgreSQL", "Prisma", "Power BI", "Figma"],
+          tags: ["Angular SSR", "Express", "TypeScript", "Kotlin", "PostgreSQL", "Prisma", "Power BI", "Figma"],
           links: [
             { type: "demo", url: "https://gamingsage.vercel.app/", label: "Demo" },
             { type: "repo", url: "https://github.com/Almucero/Proyecto-Intermodular", label: "Código" },
@@ -201,7 +201,7 @@ window.CV_DATA = {
           year: "2026",
           title: "ML: Juicios por Brujería en Europa",
           desc: "Proyecto completo de análisis exploratorio, limpieza, ingeniería de características y clasificación supervisada para predecir ejecuciones en registros históricos europeos de juicios por brujería.",
-          tags: ["Python", "Scikit-learn", "Pandas", "Jupyter", "Clasificación"],
+          tags: ["Python", "Scikit-learn", "Pandas", "NumPy", "Jupyter", "EDA", "Clasificación"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Proyecto-ML-brujeria", label: "Código" },
             { type: "video", url: "https://youtu.be/CFYIUxl0N8c", label: "Presentación" },
@@ -215,7 +215,7 @@ window.CV_DATA = {
           year: "2025",
           title: "Gestión de Tienda de Ordenadores",
           desc: "Aplicación completa de consola para clientes y administradores con más de 5.000 líneas de Java conectada a una base de datos SQL Server (+1.000 líneas SQL) desplegada en Docker para portabilidad inmediata.",
-          tags: ["Java", "SQL Server", "Docker", "POO"],
+          tags: ["Java", "SQL Server", "JDBC", "Docker", "POO"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Proyecto-Programacion", label: "Código" },
             { type: "video", url: "https://youtu.be/0hU-WBWde8E", label: "Demo vídeo" },
@@ -229,7 +229,7 @@ window.CV_DATA = {
           year: "2026",
           title: "Laboratorios de IA y Big Data",
           desc: "Serie de repositorios prácticos del máster: sistema experto de control difuso en FuzzyCLIPS (Ejercicio-Galletas), detección de anomalías en clientes (Analisis-Gimnasio), clasificador de spam (Deteccion-Spam-IA) y cuadernos IABD con agentes/MCP.",
-          tags: ["FuzzyCLIPS", "Detección de anomalías", "NLP y spam", "Python", "MCP"],
+          tags: ["FuzzyCLIPS", "Detección de anomalías", "NLP y spam", "Python", "MCP", "Agentes IA"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Ejercicio-Galletas", label: "FuzzyCLIPS" },
             { type: "repo", url: "https://github.com/Almucero/Analisis-Gimnasio", label: "Anomalías" },
@@ -271,7 +271,7 @@ window.CV_DATA = {
       skills: [
         {
           label: "Lenguajes",
-          items: ["Java", "Python", "TypeScript", "JavaScript", "Kotlin", "SQL", "C#", "HTML5", "CSS3"],
+          items: ["Java", "Python", "TypeScript", "JavaScript", "Kotlin", "SQL", "C#", "Bash", "HTML5", "CSS3"],
         },
         {
           label: "Frontend y móvil",
@@ -561,7 +561,7 @@ window.CV_DATA = {
           year: "2026",
           title: "INE Observatory · RAG Web App",
           desc: "Decoupled web app connecting FastAPI, Open WebUI and a local LLM (TextGen) over 205,500 official Spanish statistics (INE) records transformed into structured Markdown. Hybrid retrieval (BM25 + multilingual embeddings) in ChromaDB with RAG vs. non-RAG comparison.",
-          tags: ["FastAPI", "RAG", "Open WebUI", "ChromaDB", "BM25", "Python"],
+          tags: ["FastAPI", "Python", "RAG", "ChromaDB", "Open WebUI", "BM25", "Embeddings", "Local LLM"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/web-rag-crimenes", label: "Code" },
           ],
@@ -574,7 +574,7 @@ window.CV_DATA = {
           year: "2026",
           title: "GameSage — AI-Powered Game Store",
           desc: "Full-stack digital key store combining Angular SSR and an Express REST API, a Kotlin Android app, PostgreSQL with Prisma/NeonDB, Figma design system, Power BI analytics dashboard, and a conversational recommendation assistant.",
-          tags: ["Angular SSR", "Express", "Kotlin", "PostgreSQL", "Prisma", "Power BI", "Figma"],
+          tags: ["Angular SSR", "Express", "TypeScript", "Kotlin", "PostgreSQL", "Prisma", "Power BI", "Figma"],
           links: [
             { type: "demo", url: "https://gamingsage.vercel.app/", label: "Live demo" },
             { type: "repo", url: "https://github.com/Almucero/Proyecto-Intermodular", label: "Code" },
@@ -588,7 +588,7 @@ window.CV_DATA = {
           year: "2026",
           title: "ML: European Witchcraft Trials",
           desc: "End-to-end exploratory analysis, cleaning, feature engineering and supervised classification predicting executions in historical European witchcraft trial datasets.",
-          tags: ["Python", "Scikit-learn", "Pandas", "Jupyter", "Classification"],
+          tags: ["Python", "Scikit-learn", "Pandas", "NumPy", "Jupyter", "EDA", "Classification"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Proyecto-ML-brujeria", label: "Code" },
             { type: "video", url: "https://youtu.be/CFYIUxl0N8c", label: "Presentation" },
@@ -602,7 +602,7 @@ window.CV_DATA = {
           year: "2025",
           title: "Computer Store Management System",
           desc: "Full CLI store management system for customers and admins with 5,000+ lines of Java connected to a Dockerized SQL Server database (1,000+ SQL lines) for instant portable deployment.",
-          tags: ["Java", "SQL Server", "Docker", "OOP"],
+          tags: ["Java", "SQL Server", "JDBC", "Docker", "OOP"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Proyecto-Programacion", label: "Code" },
             { type: "video", url: "https://youtu.be/0hU-WBWde8E", label: "Demo video" },
@@ -616,7 +616,7 @@ window.CV_DATA = {
           year: "2026",
           title: "AI & Big Data Labs",
           desc: "Hands-on specialization labs: FuzzyCLIPS fuzzy-logic expert system (Ejercicio-Galletas), customer anomaly detection (Analisis-Gimnasio), spam classifier (Deteccion-Spam-IA), and IABD notebooks including agents/MCP.",
-          tags: ["FuzzyCLIPS", "Anomaly Detection", "NLP & Spam", "Python", "MCP"],
+          tags: ["FuzzyCLIPS", "Anomaly Detection", "NLP & Spam", "Python", "MCP", "AI Agents"],
           links: [
             { type: "repo", url: "https://github.com/Almucero/Ejercicio-Galletas", label: "FuzzyCLIPS" },
             { type: "repo", url: "https://github.com/Almucero/Analisis-Gimnasio", label: "Anomalies" },
@@ -652,7 +652,7 @@ window.CV_DATA = {
       skills: [
         {
           label: "Languages",
-          items: ["Java", "Python", "TypeScript", "JavaScript", "Kotlin", "SQL", "C#", "HTML5", "CSS3"],
+          items: ["Java", "Python", "TypeScript", "JavaScript", "Kotlin", "SQL", "C#", "Bash", "HTML5", "CSS3"],
         },
         {
           label: "Frontend & Mobile",
