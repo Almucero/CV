@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 428" width="848" height="428" role="img" aria-label="Descripción general y funcionalidades del repositorio Almucero/CV">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11161D"/>
+      <stop offset="60%" stop-color="#151C24"/>
+      <stop offset="100%" stop-color="#1A2533"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4175B5" stop-opacity="0.95">
+        <animate attributeName="stop-color" values="#4175B5;#6372C7;#4F8ED1;#4175B5" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#568FD1" stop-opacity="0.82">
+        <animate attributeName="stop-color" values="#568FD1;#3E6DA8;#6372C7;#568FD1" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#3B689E" stop-opacity="0.95">
+        <animate attributeName="stop-color" values="#3B689E;#4F8ED1;#6372C7;#3B689E" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="innerBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#39669E" stop-opacity="0.9">
+        <animate attributeName="stop-color" values="#39669E;#5866B8;#4680BF;#39669E" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#4A7FBE" stop-opacity="0.76">
+        <animate attributeName="stop-color" values="#4A7FBE;#365D8F;#5866B8;#4A7FBE" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#345B8C" stop-opacity="0.9">
+        <animate attributeName="stop-color" values="#345B8C;#4680BF;#5866B8;#345B8C" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <clipPath id="cp"><rect x="1.5" y="1.5" width="845" height="161" rx="14"/></clipPath>
+    <clipPath id="fc1"><rect x="1.5" y="174.5" width="414.5" height="76" rx="12"/></clipPath>
+    <clipPath id="fc2"><rect x="432" y="174.5" width="414.5" height="76" rx="12"/></clipPath>
+    <clipPath id="fc3"><rect x="1.5" y="262.5" width="414.5" height="76" rx="12"/></clipPath>
+    <clipPath id="fc4"><rect x="432" y="262.5" width="414.5" height="76" rx="12"/></clipPath>
+    <clipPath id="fc5"><rect x="1.5" y="350.5" width="414.5" height="76" rx="12"/></clipPath>
+    <clipPath id="fc6"><rect x="432" y="350.5" width="414.5" height="76" rx="12"/></clipPath>
+    <style>
+      .body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.0px; fill: #B6C2CF; }
+      .hi { fill: #E6EDF3; font-weight: 700; }
+      .bl { fill: #85B3E3; font-weight: 600; }
+      .lbl { font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 10.6px; font-weight: 700; letter-spacing: 0.4px; }
+      .val { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12.4px; fill: #B6C2CF; }
+      .ft { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.4px; font-weight: 700; fill: #E6EDF3; }
+      .fk { font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 9.2px; font-weight: 700; letter-spacing: 0.6px; }
+      .fd { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12.1px; fill: #B6C2CF; }
+    </style>
+  </defs>
+  <g clip-path="url(#cp)">
+    <rect x="1.5" y="1.5" width="845" height="161" fill="url(#bg)"/>
+    <text x="28" y="37" class="body" textLength="792" lengthAdjust="spacing">Aplicación web estática que aloja el <tspan class="hi">CV interactivo bilingüe (ES/EN)</tspan> de Álvaro Jiménez Muñoz en <tspan class="bl">GitHub Pages</tspan> desde <tspan class="hi">main</tspan>,</text>
+    <text x="28" y="58" class="body" textLength="792" lengthAdjust="spacing">sin build step ni dependencias externas, separando el <tspan class="hi">diseño congelado</tspan> (<tspan class="bl">HTML/CSS/JS</tspan>) del contenido único en <tspan class="bl">js/data.js</tspan>.</text>
+
+    <line x1="28" y1="76" x2="820" y2="76" stroke="#1B2330" stroke-width="1"/>
+
+    <rect x="28" y="90" width="110" height="23" rx="6" fill="#20497D" fill-opacity="0.24" stroke="url(#innerBorder)" stroke-width="1.35"/>
+    <text x="83" y="105.5" text-anchor="middle" class="lbl" fill="#85B3E3">SECCIONES</text>
+    <text x="150" y="105.5" class="val">01 Perfil  ·  02 Experiencia (con drawer)  ·  03 Proyectos  ·  04 Formación  ·  05 Stack técnico  ·  06 Certificados verificados</text>
+
+    <rect x="28" y="121" width="110" height="23" rx="6" fill="#37A37C" fill-opacity="0.16" stroke="url(#innerBorder)" stroke-width="1.35"/>
+    <text x="83" y="136.5" text-anchor="middle" class="lbl" fill="#7CD1AE">TECNOLOGÍA</text>
+    <text x="150" y="136.5" class="val">HTML5  ·  CSS3 (View Transitions y @media print A4)  ·  JavaScript Vanilla  ·  SVG animado  ·  Despliegue en GitHub Pages</text>
+  </g>
+  <rect x="1.5" y="1.5" width="845" height="161" rx="14" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+  <g clip-path="url(#fc1)">
+    <rect x="1.5" y="174.5" width="414.5" height="76" fill="url(#bg)"/>
+    <circle cx="22.5" cy="197.5" r="4" fill="#5F9AD9"/>
+    <text x="33.5" y="201.0" class="ft">Bilingüe ES / EN</text>
+    <text x="400.0" y="200.0" text-anchor="end" class="fk" fill="#5F9AD9">IDIOMA</text>
+    <text x="19.5" y="221.0" class="fd">Selector deslizante con detección automática del idioma del</text>
+    <text x="19.5" y="236.5" class="fd">navegador y preferencia persistida en localStorage.</text>
+  </g>
+  <rect x="1.5" y="174.5" width="414.5" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+  <g clip-path="url(#fc2)">
+    <rect x="432" y="174.5" width="414.5" height="76" fill="url(#bg)"/>
+    <circle cx="453" cy="197.5" r="4" fill="#9F9BE3"/>
+    <text x="464" y="201.0" class="ft">Tema claro y oscuro</text>
+    <text x="830.5" y="200.0" text-anchor="end" class="fk" fill="#9F9BE3">APARIENCIA</text>
+    <text x="450" y="221.0" class="fd">Transición animada en onda circular (View Transitions API) y</text>
+    <text x="450" y="236.5" class="fd">doble retrato adaptado a cada tema sin destellos.</text>
+  </g>
+  <rect x="432" y="174.5" width="414.5" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+  <g clip-path="url(#fc3)">
+    <rect x="1.5" y="262.5" width="414.5" height="76" fill="url(#bg)"/>
+    <circle cx="22.5" cy="285.5" r="4" fill="#E6BE73"/>
+    <text x="33.5" y="289.0" class="ft">Exportación PDF / A4</text>
+    <text x="400.0" y="288.0" text-anchor="end" class="fk" fill="#E6BE73">IMPRESIÓN</text>
+    <text x="19.5" y="309.0" class="fd">Hoja @media print ajustada para exportar un currículum limpio</text>
+    <text x="19.5" y="324.5" class="fd">y ejecutivo en exactamente 2 páginas A4 desde Ctrl+P.</text>
+  </g>
+  <rect x="1.5" y="262.5" width="414.5" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+  <g clip-path="url(#fc4)">
+    <rect x="432" y="262.5" width="414.5" height="76" fill="url(#bg)"/>
+    <circle cx="453" cy="285.5" r="4" fill="#7CD1AE"/>
+    <text x="464" y="289.0" class="ft">Navegación y progreso SVG</text>
+    <text x="830.5" y="288.0" text-anchor="end" class="fk" fill="#7CD1AE">INTERFAZ</text>
+    <text x="450" y="309.0" class="fd">Barra fija con cápsula deslizante, scroll-spy y contorno SVG</text>
+    <text x="450" y="324.5" class="fd">progresivo en el borde con fades superior e inferior.</text>
+  </g>
+  <rect x="432" y="262.5" width="414.5" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+  <g clip-path="url(#fc5)">
+    <rect x="1.5" y="350.5" width="414.5" height="76" fill="url(#bg)"/>
+    <circle cx="22.5" cy="373.5" r="4" fill="#85B3E3"/>
+    <text x="33.5" y="377.0" class="ft">Interactividad nativa</text>
+    <text x="400.0" y="376.0" text-anchor="end" class="fk" fill="#85B3E3">UX</text>
+    <text x="19.5" y="397.0" class="fd">Drawer deslizable de experiencia Dual en VIEWNEXT, filtros</text>
+    <text x="19.5" y="412.5" class="fd">suaves con transición de altura y copia de email.</text>
+  </g>
+  <rect x="1.5" y="350.5" width="414.5" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+  <g clip-path="url(#fc6)">
+    <rect x="432" y="350.5" width="414.5" height="76" fill="url(#bg)"/>
+    <circle cx="453" cy="373.5" r="4" fill="#DE8A73"/>
+    <text x="464" y="377.0" class="ft">Despliegue directo</text>
+    <text x="830.5" y="376.0" text-anchor="end" class="fk" fill="#DE8A73">PAGES</text>
+    <text x="450" y="397.0" class="fd">Web estática pura en HTML, CSS y JS vanilla sin build step ni</text>
+    <text x="450" y="412.5" class="fd">dependencias; cada push a main publica en GitHub Pages.</text>
+  </g>
+  <rect x="432" y="350.5" width="414.5" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="1.8"/>
+</svg>

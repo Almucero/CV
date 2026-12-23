@@ -15,15 +15,13 @@
 
 <!-- 01 · Vista previa -->
 <p align="center"><img width="100%" src="./assets/readme/sec-01-preview.svg" alt="01 · Vista previa" /></p>
-<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./assets/readme/preview-desktop-card.png" alt="Vista previa del CV web interactivo en escritorio (modo oscuro, 1440px)" /></a></p>
-<p align="center"><img width="100%" src="./assets/readme/preview-responsive.png" alt="Vistas adicionales del CV web: modo claro en escritorio, tablet (834px) y móvil (390px)" /><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir web publicada en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="./js/data.js"><img width="49.45%" src="./assets/readme/btn-open-data.svg" alt="Ver fuente única de contenido en js/data.js" /></a></p>
+<p align="center"><a href="https://almucero.github.io/CV/"><img width="100%" src="./assets/readme/preview-desktop-card.png" alt="Vista previa del CV web interactivo en escritorio (modo oscuro, 1440px)" /></a><br/><img width="100%" src="./assets/readme/preview-responsive.png" alt="Vistas adicionales del CV web: modo claro en escritorio, tablet (834px) y móvil (390px)" /><br/><a href="https://almucero.github.io/CV/"><img width="49.45%" src="./assets/readme/btn-open-cv.svg" alt="Abrir web publicada en almucero.github.io/CV" /></a>&nbsp;&nbsp;<a href="./js/data.js"><img width="49.45%" src="./assets/readme/btn-open-data.svg" alt="Ver fuente única de contenido en js/data.js" /></a></p>
 
 <br/>
 
 <!-- 02 · Qué es y qué contiene -->
 <p align="center"><img width="100%" src="./assets/readme/sec-02-overview.svg" alt="02 · Qué es y qué contiene" /></p>
-<p align="center"><img width="100%" src="./assets/readme/card-about-repo.svg" alt="Aplicación web estática que aloja el CV interactivo bilingüe (ES/EN) de Álvaro Jiménez Muñoz en GitHub Pages desde main. Secciones: Perfil, Experiencia, Proyectos, Formación, Stack y Certificados. Tecnología: HTML5, CSS3, JavaScript Vanilla, SVG y GitHub Pages." /></p>
-<p align="center"><img width="100%" src="./assets/readme/card-features.svg" alt="Funcionalidades: bilingüe ES/EN deslizante, tema claro/oscuro con onda circular y doble retrato, exportación PDF/A4 en 2 páginas, navegación fija con progreso SVG, drawer/filtros suaves y despliegue directo en GitHub Pages." /></p>
+<p align="center"><img width="100%" src="./assets/readme/card-overview.svg" alt="Aplicación web estática que aloja el CV interactivo bilingüe (ES/EN) de Álvaro Jiménez Muñoz en GitHub Pages desde main. Secciones: Perfil, Experiencia, Proyectos, Formación, Stack y Certificados. Funcionalidades: bilingüe ES/EN deslizante, tema claro/oscuro con onda circular y doble retrato, exportación PDF/A4 en 2 páginas, navegación fija con progreso SVG, drawer/filtros suaves y despliegue directo en GitHub Pages." /></p>
 
 <br/>
 
