@@ -219,6 +219,26 @@
       >${escapeHtml(f.label)}</button>`
       )
       .join("");
+    syncHorizontalFade(el);
+  }
+
+  function syncHorizontalFade(el) {
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 2) {
+      el.removeAttribute("data-scroll-fade");
+      return;
+    }
+    const atStart = el.scrollLeft <= 2;
+    const atEnd = el.scrollLeft >= maxScroll - 2;
+    if (atStart) el.setAttribute("data-scroll-fade", "right");
+    else if (atEnd) el.setAttribute("data-scroll-fade", "left");
+    else el.setAttribute("data-scroll-fade", "both");
+  }
+
+  function syncAllHorizontalFades() {
+    syncHorizontalFade($(".section-nav__links"));
+    syncHorizontalFade($("#cert-filters"));
   }
 
   function renderCerts(d) {
@@ -277,6 +297,7 @@
       const targetLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
       nav.scrollTo({ left: Math.max(0, targetLeft), behavior: instant ? "auto" : "smooth" });
     }
+    syncHorizontalFade(nav);
   }
 
   function setActiveNav(hash, instant = false) {
@@ -517,6 +538,7 @@
     syncNavIndicator(true);
     syncNavBorderGeometry();
     syncScrollProgress();
+    syncAllHorizontalFades();
   }
 
   function toggleTheme(triggerEl) {
@@ -767,14 +789,24 @@
         syncNavBorderGeometry();
         syncLangIndicators(true);
         syncScrollProgress();
+        syncAllHorizontalFades();
       },
       { passive: true }
     );
+    const navLinksEl = $(".section-nav__links");
+    if (navLinksEl) {
+      navLinksEl.addEventListener("scroll", () => syncHorizontalFade(navLinksEl), { passive: true });
+    }
+    const certFiltersEl = $("#cert-filters");
+    if (certFiltersEl) {
+      certFiltersEl.addEventListener("scroll", () => syncHorizontalFade(certFiltersEl), { passive: true });
+    }
     const navEl = $(".section-nav");
     if (navEl && "ResizeObserver" in window) {
       const navResizeObserver = new ResizeObserver(() => {
         syncNavBorderGeometry();
         syncScrollProgress();
+        syncAllHorizontalFades();
       });
       navResizeObserver.observe(navEl);
     }
@@ -785,6 +817,7 @@
           syncNavBorderGeometry();
           syncLangIndicators(true);
           syncScrollProgress();
+          syncAllHorizontalFades();
         })
         .catch(() => {});
     }
@@ -792,6 +825,7 @@
     syncNavBorderGeometry();
     syncLangIndicators(true);
     syncScrollProgress();
+    syncAllHorizontalFades();
   }
 
   function bindEvents() {
@@ -830,6 +864,11 @@
         if (state.certFilter === certFilter.dataset.certFilter) return;
         state.certFilter = certFilter.dataset.certFilter;
         renderCertFilters(data());
+        const activeFilterBtn = $(`#cert-filters [data-cert-filter="${state.certFilter}"]`);
+        const filtersBar = $("#cert-filters");
+        if (activeFilterBtn && filtersBar && filtersBar.scrollWidth > filtersBar.clientWidth) {
+          activeFilterBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
         animateFilterRender($("#certs-list"), () => renderCerts(data()));
         return;
       }
@@ -882,6 +921,14 @@
     setupObservers();
     bindEvents();
     syncScrollProgress();
+    if (
+      window.matchMedia &&
+      window.matchMedia("(pointer: coarse)").matches &&
+      screen.orientation &&
+      typeof screen.orientation.lock === "function"
+    ) {
+      screen.orientation.lock("portrait").catch(() => {});
+    }
   }
 
   window.addEventListener("load", () => {

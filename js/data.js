@@ -61,6 +61,8 @@ window.CV_DATA = {
       credentialId: "ID credencial",
       footerCopy: "Álvaro Jiménez Muñoz · Málaga, España",
       footerRepo: "Código fuente",
+      rotateTitle: "Gira el dispositivo a vertical",
+      rotateDesc: "Este CV móvil está diseñado para visualizarse en orientación vertical.",
       nav: {
         about: "Perfil",
         experience: "Experiencia",
@@ -450,6 +452,8 @@ window.CV_DATA = {
       credentialId: "Credential ID",
       footerCopy: "Álvaro Jiménez Muñoz · Málaga, Spain",
       footerRepo: "Source code",
+      rotateTitle: "Rotate your device to portrait",
+      rotateDesc: "This mobile CV is designed to be viewed in portrait orientation.",
       nav: {
         about: "Profile",
         experience: "Experience",

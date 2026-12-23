@@ -24,6 +24,7 @@
     <meta name="theme-color" content="#2563EB" />
     <title>Álvaro Jiménez Muñoz — Currículum</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -357,6 +358,18 @@
           </button>
         </div>
         <div class="drawer__body" id="drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Landscape Portrait-Lock Overlay (shown only on coarse-pointer phones in landscape) -->
+    <div class="rotate-lock" role="alert" aria-live="polite">
+      <div class="rotate-lock__card">
+        <svg class="rotate-lock__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+          <line x1="10" y1="18.5" x2="14" y2="18.5" />
+        </svg>
+        <p class="rotate-lock__title" data-i18n="rotateTitle">Gira el dispositivo a vertical</p>
+        <p class="rotate-lock__desc" data-i18n="rotateDesc">Este CV móvil está diseñado para visualizarse en orientación vertical.</p>
       </div>
     </div>
 

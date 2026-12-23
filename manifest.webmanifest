@@ -1,0 +1,16 @@
+{
+  "name": "Álvaro Jiménez Muñoz — Currículum",
+  "short_name": "CV Álvaro",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d1117",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
