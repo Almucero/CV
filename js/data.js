@@ -285,7 +285,7 @@ window.CV_DATA = {
         },
         {
           label: "Backend y APIs",
-          items: ["Spring Boot", "FastAPI", "Node.js", "Express", "Oracle SOA / OSB", "REST / OpenAPI", "Bruno / Postman"],
+          items: ["Spring Boot", "FastAPI", "Node.js", "Express", "Oracle SOA", "Oracle OSB", "REST / SOAP", "OpenAPI", "JDBC", "Bruno", "Postman"],
         },
         {
           label: "IA, ML y Big Data",
@@ -668,7 +668,7 @@ window.CV_DATA = {
         },
         {
           label: "Backend & APIs",
-          items: ["Spring Boot", "FastAPI", "Node.js", "Express", "Oracle SOA / OSB", "REST / OpenAPI", "Bruno / Postman"],
+          items: ["Spring Boot", "FastAPI", "Node.js", "Express", "Oracle SOA", "Oracle OSB", "REST / SOAP", "OpenAPI", "JDBC", "Bruno", "Postman"],
         },
         {
           label: "AI, ML & Big Data",
