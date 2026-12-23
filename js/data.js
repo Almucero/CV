@@ -311,6 +311,8 @@ window.CV_DATA = {
         "Cloud Computing",
         "Automatización y Agentes IA",
         "Ciberseguridad",
+        "DevOps y Contenedores",
+        "Desarrollo Full-Stack",
       ],
       certFilters: [
         { key: "all", label: "Todas" },
@@ -692,6 +694,8 @@ window.CV_DATA = {
         "Cloud Computing",
         "Automation & AI Agents",
         "Cybersecurity",
+        "DevOps & Containers",
+        "Full-Stack Development",
       ],
       certFilters: [
         { key: "all", label: "All" },
