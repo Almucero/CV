@@ -485,7 +485,7 @@ button {
   height: 100%;
   border-radius: calc(var(--radius-lg) - 6px);
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 50%;
   background: var(--surface-alt);
 }
 
@@ -519,7 +519,7 @@ button {
 
 .avatar-wrap .status-pill {
   position: absolute;
-  top: 0.52rem;
+  top: 0.42rem;
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
@@ -529,7 +529,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.42rem;
-  padding: 0.3rem 0.68rem;
+  padding: 0.26rem 0.64rem;
   border-radius: 10px;
   font-size: 0.71rem;
   font-weight: 600;
@@ -996,11 +996,6 @@ button {
 .nav-progress-svg__stroke {
   stroke: url(#nav-progress-grad-light);
   stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100.5;
-  stroke-dashoffset: 100.5;
-  will-change: stroke-dashoffset;
 }
 
 .section-nav__indicator {

@@ -227,10 +227,18 @@
                   <stop offset="55%" stop-color="#8ccbff" />
                   <stop offset="100%" stop-color="#c4dcff" />
                 </linearGradient>
+                <linearGradient id="nav-progress-mask-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop id="nav-mask-solid" offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop id="nav-mask-mid" offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+                  <stop id="nav-mask-end" offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+                <mask id="nav-progress-mask" maskUnits="userSpaceOnUse">
+                  <rect id="nav-progress-mask-rect" fill="url(#nav-progress-mask-grad)" />
+                </mask>
               </defs>
-              <g id="scroll-progress-group" class="nav-progress-svg__group">
-                <path id="scroll-progress-top" class="nav-progress-svg__stroke" fill="none" pathLength="100" />
-                <path id="scroll-progress-bottom" class="nav-progress-svg__stroke" fill="none" pathLength="100" />
+              <g id="scroll-progress-group" class="nav-progress-svg__group" mask="url(#nav-progress-mask)">
+                <rect id="scroll-progress-rect" class="nav-progress-svg__stroke" fill="none" />
               </g>
             </svg>
           </nav>

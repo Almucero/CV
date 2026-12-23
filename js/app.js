@@ -345,9 +345,10 @@
   function syncNavBorderGeometry() {
     const nav = $(".section-nav");
     const svg = $(".nav-progress-svg", nav || document);
-    const topPath = $("#scroll-progress-top");
-    const bottomPath = $("#scroll-progress-bottom");
-    if (!nav || !svg || !topPath || !bottomPath) return;
+    const rect = $("#scroll-progress-rect");
+    const mask = $("#nav-progress-mask");
+    const maskRect = $("#nav-progress-mask-rect");
+    if (!nav || !svg || !rect || !mask || !maskRect) return;
 
     const w = nav.offsetWidth;
     const h = nav.offsetHeight;
@@ -355,31 +356,55 @@
 
     const r = parseFloat(getComputedStyle(nav).borderTopLeftRadius) || 20;
     const inset = 0.75;
-    const x0 = inset;
-    const y0 = inset;
-    const x1 = w - inset;
-    const y1 = h - inset;
-    const ym = h / 2;
-    const rx = Math.max(0, Math.min(r - inset, (y1 - y0) / 2));
-
-    const dTop = `M ${x0} ${ym} L ${x0} ${y0 + rx} A ${rx} ${rx} 0 0 1 ${x0 + rx} ${y0} L ${x1 - rx} ${y0} A ${rx} ${rx} 0 0 1 ${x1} ${y0 + rx} L ${x1} ${ym}`;
-    const dBottom = `M ${x0} ${ym} L ${x0} ${y1 - rx} A ${rx} ${rx} 0 0 0 ${x0 + rx} ${y1} L ${x1 - rx} ${y1} A ${rx} ${rx} 0 0 0 ${x1} ${y1 - rx} L ${x1} ${ym}`;
+    const rx = Math.max(0, Math.min(r - inset, (h - inset * 2) / 2));
+    const pad = 14;
 
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    topPath.setAttribute("d", dTop);
-    bottomPath.setAttribute("d", dBottom);
+    rect.setAttribute("x", String(inset));
+    rect.setAttribute("y", String(inset));
+    rect.setAttribute("width", String(Math.max(0, w - inset * 2)));
+    rect.setAttribute("height", String(Math.max(0, h - inset * 2)));
+    rect.setAttribute("rx", String(rx));
+    rect.setAttribute("ry", String(rx));
+
+    mask.setAttribute("x", String(-pad));
+    mask.setAttribute("y", String(-pad));
+    mask.setAttribute("width", String(w + pad * 2));
+    mask.setAttribute("height", String(h + pad * 2));
+    maskRect.setAttribute("x", String(-pad));
+    maskRect.setAttribute("y", String(-pad));
+    maskRect.setAttribute("width", String(w + pad * 2));
+    maskRect.setAttribute("height", String(h + pad * 2));
   }
 
   function syncScrollProgress() {
     const group = $("#scroll-progress-group");
-    const topPath = $("#scroll-progress-top");
-    const bottomPath = $("#scroll-progress-bottom");
-    if (!group || !topPath || !bottomPath) return;
+    const solidStop = $("#nav-mask-solid");
+    const midStop = $("#nav-mask-mid");
+    const endStop = $("#nav-mask-end");
+    if (!group || !solidStop || !midStop || !endStop) return;
+
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    const offset = (100.5 * (1 - ratio)).toFixed(3);
-    topPath.style.strokeDashoffset = offset;
-    bottomPath.style.strokeDashoffset = offset;
+
+    const F = 14;
+    const lead = ratio * (100 + F);
+    const solidPct = Math.max(0, Math.min(100, lead - F));
+    const endPct = Math.max(0, Math.min(100, lead));
+    const midPct = (solidPct + endPct) / 2;
+
+    solidStop.setAttribute("offset", `${solidPct.toFixed(2)}%`);
+    midStop.setAttribute("offset", `${midPct.toFixed(2)}%`);
+    endStop.setAttribute("offset", `${endPct.toFixed(2)}%`);
+
+    if (ratio >= 0.998) {
+      midStop.setAttribute("stop-opacity", "1");
+      endStop.setAttribute("stop-opacity", "1");
+    } else {
+      midStop.setAttribute("stop-opacity", "0.42");
+      endStop.setAttribute("stop-opacity", "0");
+    }
+
     group.style.opacity = ratio > 0.002 ? "1" : "0";
     group.style.setProperty("--scroll-p", ratio.toFixed(4));
   }
