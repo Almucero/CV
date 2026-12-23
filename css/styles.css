@@ -938,6 +938,44 @@ button {
   opacity: 1;
 }
 
+/* Subtle bottom viewport scroll fade on the right content column (less intense than top nav-halo) */
+.bottom-fade {
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  height: 2.75rem;
+  margin-top: -5rem;
+  margin-left: -1.6rem;
+  margin-right: -1.6rem;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(var(--nav-fade-rgb), 0.78) 0%,
+    rgba(var(--nav-fade-rgb), 0.46) 38%,
+    rgba(var(--nav-fade-rgb), 0.16) 72%,
+    rgba(var(--nav-fade-rgb), 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 0.6rem,
+    #000 1.2rem,
+    #000 calc(100% - 1.2rem),
+    rgba(0, 0, 0, 0.5) calc(100% - 0.6rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 0.6rem,
+    #000 1.2rem,
+    #000 calc(100% - 1.2rem),
+    rgba(0, 0, 0, 0.5) calc(100% - 0.6rem),
+    transparent 100%
+  );
+}
+
 .section-nav {
   position: relative;
   z-index: 2;
@@ -1854,6 +1892,25 @@ button {
       transparent 100%
     );
   }
+
+  .bottom-fade {
+    margin-left: -0.9rem;
+    margin-right: -0.9rem;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 0.9rem,
+      #000 calc(100% - 0.9rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 0.9rem,
+      #000 calc(100% - 0.9rem),
+      transparent 100%
+    );
+  }
 }
 
 @media (max-width: 680px) {
@@ -1955,6 +2012,7 @@ button {
   .mobile-bar,
   .nav-dock,
   .section-nav,
+  .bottom-fade,
   .sidebar__controls,
   .quick-actions,
   .filter-bar,

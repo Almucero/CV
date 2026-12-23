@@ -38,7 +38,7 @@ Cuando cambie la información profesional o académica en el futuro (nuevas expe
   2. **Navegación superior fija (`.nav-dock`) y barra de scroll:**
      - Barra de scroll nativa de `html`/`body` **oculta**.
      - `.nav-shield` permanente (`0 ms` de transición, mismo `radial-gradient` fijo que `body`) para que nunca asome contenido por encima del `nav`.
-     - `.nav-halo` con tramo opaco superior y degradado suave inferior sin corte horizontal ni lateral.
+     - `.nav-halo` con tramo opaco superior y degradado suave inferior sin corte horizontal ni lateral, y `.bottom-fade` sutil en el borde inferior de la columna de scroll derecha (se desvanece al llegar al final para mantener nítido el `footer`).
      - `.section-nav` compacta (`~55px`, mismo `border-radius` que tarjetas grandes), cápsula azul deslizante (`.section-nav__indicator`) en clic y *scroll*, y contorno SVG (`.nav-progress-svg` + `#nav-progress-mask`) que se rellena **horizontalmente a la vez por arriba y por abajo** con *fade* gradual en el frente hasta cerrarse al `100%`.
   3. **Las 6 secciones exactas y sus reglas:**
      - `01 · Perfil profesional`: solo `lead-text` y `body-text` (**sin** tarjetas métricas inferiores).

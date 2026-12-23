@@ -377,6 +377,16 @@
 
     group.style.opacity = ratio > 0.002 ? "1" : "0";
     group.style.setProperty("--scroll-p", ratio.toFixed(4));
+
+    const bottomFade = $("#bottom-fade");
+    if (bottomFade) {
+      const remaining = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight - window.scrollY
+      );
+      const fadeOpacity = Math.min(1, Math.max(0, (remaining - 12) / 56));
+      bottomFade.style.opacity = fadeOpacity.toFixed(3);
+    }
   }
 
   function animateFilterRender(el, renderFn) {
