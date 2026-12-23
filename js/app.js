@@ -284,7 +284,7 @@
   }
 
   function syncNavIndicator(instant = false) {
-    const nav = $(".section-nav");
+    const nav = $(".section-nav__links") || $(".section-nav");
     const indicator = $(".section-nav__indicator", nav || document);
     const active = $(".section-nav__link.is-active", nav || document);
     if (!nav || !indicator || !active) return;
@@ -322,9 +322,38 @@
     }
   }
 
+  function syncLangIndicators(instant = false) {
+    $$(".lang-switch").forEach((sw) => {
+      const indicator = $(".lang-switch__indicator", sw);
+      const active = $('button[aria-pressed="true"]', sw);
+      if (!indicator || !active || active.offsetWidth === 0) return;
+
+      if (instant) {
+        indicator.classList.remove("is-ready");
+      }
+
+      indicator.style.setProperty("--lang-ind-x", `${active.offsetLeft}px`);
+      indicator.style.setProperty("--lang-ind-w", `${active.offsetWidth}px`);
+
+      if (instant || !indicator.classList.contains("is-ready")) {
+        void indicator.offsetWidth;
+        indicator.classList.add("is-ready");
+      }
+    });
+  }
+
+  function syncScrollProgress() {
+    const el = $("#scroll-progress");
+    if (!el) return;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    el.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+
   function animateFilterRender(el, renderFn) {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       renderFn();
+      syncScrollProgress();
       return;
     }
 
@@ -340,6 +369,10 @@
       cancelAnimationFrame(el._heightRaf);
       el._heightRaf = null;
     }
+    if (el._progressRaf) {
+      cancelAnimationFrame(el._progressRaf);
+      el._progressRaf = null;
+    }
 
     document.body.style.minHeight = `${docMinH}px`;
     el.style.transition = "none";
@@ -353,6 +386,7 @@
       el.style.overflow = "";
       el.style.transition = "";
       document.body.style.minHeight = "";
+      syncScrollProgress();
       el._heightTimer = setTimeout(() => {
         el.classList.remove("is-filter-animating");
         el._heightTimer = null;
@@ -369,22 +403,38 @@
       window.scrollTo({ top: savedScrollY, behavior: "instant" });
     }
 
+    const animStart = performance.now();
+    const tickProgress = () => {
+      syncScrollProgress();
+      if (performance.now() - animStart < 520) {
+        el._progressRaf = requestAnimationFrame(tickProgress);
+      } else {
+        el._progressRaf = null;
+      }
+    };
+
     el._heightRaf = requestAnimationFrame(() => {
       el._heightRaf = null;
       el.style.transition = "height 0.46s cubic-bezier(0.4, 0, 0.2, 1)";
       el.style.height = `${endH}px`;
+      el._progressRaf = requestAnimationFrame(tickProgress);
     });
 
     el._heightTimer = setTimeout(() => {
+      if (el._progressRaf) {
+        cancelAnimationFrame(el._progressRaf);
+        el._progressRaf = null;
+      }
       el.style.height = "";
       el.style.overflow = "";
       el.style.transition = "";
       el.classList.remove("is-filter-animating");
       el._heightTimer = null;
+      syncScrollProgress();
     }, 500);
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, instant = false) {
     if (!SUPPORTED.includes(lang)) return;
     state.lang = lang;
     try {
@@ -398,6 +448,7 @@
     $$(".lang-switch button").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
+    syncLangIndicators(instant);
 
     $$("[data-i18n]").forEach((el) => {
       const value = getNested(d, el.dataset.i18n);
@@ -417,6 +468,7 @@
     renderCertFilters(d);
     renderCerts(d);
     syncNavIndicator(true);
+    syncScrollProgress();
   }
 
   function toggleTheme() {
@@ -592,6 +644,7 @@
           spyTicking = true;
           window.requestAnimationFrame(() => {
             updateActiveSectionOnScroll();
+            syncScrollProgress();
             spyTicking = false;
           });
         }
@@ -609,18 +662,35 @@
       { passive: true }
     );
 
-    window.addEventListener("resize", () => syncNavIndicator(true), { passive: true });
+    window.addEventListener(
+      "resize",
+      () => {
+        syncNavIndicator(true);
+        syncLangIndicators(true);
+        syncScrollProgress();
+      },
+      { passive: true }
+    );
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => syncNavIndicator(true)).catch(() => {});
+      document.fonts.ready
+        .then(() => {
+          syncNavIndicator(true);
+          syncLangIndicators(true);
+          syncScrollProgress();
+        })
+        .catch(() => {});
     }
     syncNavIndicator(true);
+    syncLangIndicators(true);
+    syncScrollProgress();
   }
 
   function bindEvents() {
     document.addEventListener("click", (e) => {
       const langBtn = e.target.closest("[data-lang]");
       if (langBtn) {
-        applyLang(langBtn.dataset.lang);
+        if (state.lang === langBtn.dataset.lang) return;
+        applyLang(langBtn.dataset.lang, false);
         return;
       }
 
@@ -687,7 +757,7 @@
   }
 
   function init() {
-    applyLang(detectLang());
+    applyLang(detectLang(), true);
     setupPhotoFallback();
     setupObservers();
     bindEvents();

@@ -50,6 +50,7 @@
       </a>
       <div class="mobile-bar__actions">
         <div class="lang-switch" role="group" aria-label="Idioma">
+          <span class="lang-switch__indicator" aria-hidden="true"></span>
           <button type="button" data-lang="es" aria-pressed="true">ES</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
@@ -89,29 +90,15 @@
                 height="124"
               />
               <div class="avatar-fallback" aria-hidden="true">AJ</div>
-            </div>
-            <div class="identity__text">
               <span class="status-pill">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span data-i18n="status">Málaga · Abierto a oportunidades</span>
               </span>
+            </div>
+            <div class="identity__text">
               <h1 class="identity__name">Álvaro Jiménez Muñoz</h1>
               <p class="identity__role" data-i18n="role">Desarrollador de Software · IA y Big Data</p>
-              <p class="identity__edu" data-i18n="tagline">
-                DAM · Máster FP IA y Big Data · Full-Stack y datos
-              </p>
             </div>
-          </div>
-
-          <div class="quick-actions">
-            <a class="btn-primary" href="mailto:alvarokilor@gmail.com">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span data-i18n="emailBtn">Contactar</span>
-            </a>
-            <button type="button" class="btn-secondary" data-action="copy-email">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span data-i18n="copyEmail">Copiar email</span>
-            </button>
           </div>
 
           <ul class="contact-list">
@@ -152,6 +139,17 @@
             </li>
           </ul>
 
+          <div class="quick-actions">
+            <a class="btn-primary" href="mailto:alvarokilor@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span data-i18n="emailBtn">Contactar</span>
+            </a>
+            <button type="button" class="btn-secondary" data-action="copy-email">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="copyEmail">Copiar email</span>
+            </button>
+          </div>
+
           <div class="sidebar__divider"></div>
 
           <section class="sidebar__section" aria-labelledby="sidebar-lang-title">
@@ -161,6 +159,7 @@
 
           <div class="sidebar__controls">
             <div class="lang-switch" role="group" aria-label="Idioma">
+              <span class="lang-switch__indicator" aria-hidden="true"></span>
               <button type="button" data-lang="es" aria-pressed="true">ES</button>
               <button type="button" data-lang="en" aria-pressed="false">EN</button>
             </div>
@@ -190,13 +189,18 @@
           <div class="nav-shield" aria-hidden="true"></div>
           <div class="nav-halo" aria-hidden="true"></div>
           <nav class="section-nav" aria-label="Secciones del currículum">
-            <span class="section-nav__indicator" aria-hidden="true"></span>
-            <a href="#perfil" class="section-nav__link is-active" data-i18n="nav.about">Perfil</a>
-            <a href="#experiencia" class="section-nav__link" data-i18n="nav.experience">Experiencia</a>
-            <a href="#proyectos" class="section-nav__link" data-i18n="nav.projects">Proyectos</a>
-            <a href="#formacion" class="section-nav__link" data-i18n="nav.education">Formación</a>
-            <a href="#competencias" class="section-nav__link" data-i18n="nav.skills">Stack</a>
-            <a href="#certificaciones" class="section-nav__link" data-i18n="nav.certifications">Certificados</a>
+            <div class="section-nav__links">
+              <span class="section-nav__indicator" aria-hidden="true"></span>
+              <a href="#perfil" class="section-nav__link is-active" data-i18n="nav.about">Perfil</a>
+              <a href="#experiencia" class="section-nav__link" data-i18n="nav.experience">Experiencia</a>
+              <a href="#proyectos" class="section-nav__link" data-i18n="nav.projects">Proyectos</a>
+              <a href="#formacion" class="section-nav__link" data-i18n="nav.education">Formación</a>
+              <a href="#competencias" class="section-nav__link" data-i18n="nav.skills">Stack</a>
+              <a href="#certificaciones" class="section-nav__link" data-i18n="nav.certifications">Certificados</a>
+            </div>
+            <div class="nav-progress" aria-hidden="true">
+              <span class="nav-progress__fill" id="scroll-progress"></span>
+            </div>
           </nav>
         </div>
 
