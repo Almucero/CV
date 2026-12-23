@@ -215,9 +215,26 @@
               <a href="#competencias" class="section-nav__link" data-i18n="nav.skills">Stack</a>
               <a href="#certificaciones" class="section-nav__link" data-i18n="nav.certifications">Certificados</a>
             </div>
-            <div class="nav-progress" aria-hidden="true">
-              <span class="nav-progress__fill" id="scroll-progress"></span>
-            </div>
+            <svg class="nav-progress-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="nav-progress-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="55%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#6366f1" />
+                </linearGradient>
+                <linearGradient id="nav-progress-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#68b2f8" />
+                  <stop offset="50%" stop-color="#93ceff" />
+                  <stop offset="100%" stop-color="#c4d9ff" />
+                </linearGradient>
+              </defs>
+              <rect
+                id="scroll-progress-rect"
+                class="nav-progress-svg__stroke"
+                fill="none"
+                pathLength="100"
+              />
+            </svg>
           </nav>
         </div>
 

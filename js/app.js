@@ -342,12 +342,37 @@
     });
   }
 
+  function syncNavBorderGeometry() {
+    const nav = $(".section-nav");
+    const svg = $(".nav-progress-svg", nav || document);
+    const rect = $("#scroll-progress-rect");
+    if (!nav || !svg || !rect) return;
+
+    const w = nav.offsetWidth;
+    const h = nav.offsetHeight;
+    if (w <= 0 || h <= 0) return;
+
+    const r = parseFloat(getComputedStyle(nav).borderTopLeftRadius) || 20;
+    const inset = 0.75;
+    const rx = Math.max(0, Math.min(r - inset, (h - inset * 2) / 2));
+
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    rect.setAttribute("x", String(inset));
+    rect.setAttribute("y", String(inset));
+    rect.setAttribute("width", String(Math.max(0, w - inset * 2)));
+    rect.setAttribute("height", String(Math.max(0, h - inset * 2)));
+    rect.setAttribute("rx", String(rx));
+    rect.setAttribute("ry", String(rx));
+  }
+
   function syncScrollProgress() {
-    const el = $("#scroll-progress");
-    if (!el) return;
+    const rect = $("#scroll-progress-rect");
+    if (!rect) return;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    el.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    rect.style.strokeDashoffset = (100.5 * (1 - ratio)).toFixed(3);
+    rect.style.opacity = ratio > 0.002 ? "1" : "0";
+    rect.style.setProperty("--scroll-p", ratio.toFixed(4));
   }
 
   function animateFilterRender(el, renderFn) {
@@ -468,6 +493,7 @@
     renderCertFilters(d);
     renderCerts(d);
     syncNavIndicator(true);
+    syncNavBorderGeometry();
     syncScrollProgress();
   }
 
@@ -666,21 +692,32 @@
       "resize",
       () => {
         syncNavIndicator(true);
+        syncNavBorderGeometry();
         syncLangIndicators(true);
         syncScrollProgress();
       },
       { passive: true }
     );
+    const navEl = $(".section-nav");
+    if (navEl && "ResizeObserver" in window) {
+      const navResizeObserver = new ResizeObserver(() => {
+        syncNavBorderGeometry();
+        syncScrollProgress();
+      });
+      navResizeObserver.observe(navEl);
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready
         .then(() => {
           syncNavIndicator(true);
+          syncNavBorderGeometry();
           syncLangIndicators(true);
           syncScrollProgress();
         })
         .catch(() => {});
     }
     syncNavIndicator(true);
+    syncNavBorderGeometry();
     syncLangIndicators(true);
     syncScrollProgress();
   }
