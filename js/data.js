@@ -36,7 +36,7 @@ window.CV_DATA = {
     es: {
       metaTitle: "Álvaro Jiménez Muñoz — Currículum",
       skipLink: "Saltar al contenido",
-      status: "Málaga · Abierto a oportunidades",
+      status: "Abierto a oportunidades",
       role: "Desarrollador de Software · IA y Big Data",
       tagline: "DAM · Máster FP IA y Big Data · Full-Stack y datos",
       emailBtn: "Contactar",
@@ -72,6 +72,7 @@ window.CV_DATA = {
         soft: "Habilidades blandas",
         interests: "Áreas de interés",
         certifications: "Certificaciones verificadas",
+        contact: "Contacto",
         languages: "Idiomas",
       },
       aboutLead:
@@ -422,7 +423,7 @@ window.CV_DATA = {
     en: {
       metaTitle: "Álvaro Jiménez Muñoz — Resume",
       skipLink: "Skip to content",
-      status: "Málaga · Open to opportunities",
+      status: "Open to opportunities",
       role: "Software Developer · AI & Big Data",
       tagline: "Multiplatform Apps (DAM) · AI & Big Data Master's · Full-Stack & Data",
       emailBtn: "Email me",
@@ -458,6 +459,7 @@ window.CV_DATA = {
         soft: "Soft skills",
         interests: "Areas of interest",
         certifications: "Verified certifications",
+        contact: "Contact",
         languages: "Languages",
       },
       aboutLead:

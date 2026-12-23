@@ -140,13 +140,13 @@
 }
 
 [data-theme="dark"] .nav-progress {
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
 }
 
 [data-theme="dark"] .nav-progress__fill {
   background: linear-gradient(90deg, #3b689e 0%, #568fd1 55%, #6372c7 100%);
-  box-shadow: 0 0 8px rgba(86, 143, 209, 0.45);
+  box-shadow: 0 0 6px rgba(86, 143, 209, 0.45);
 }
 
 [data-theme="dark"] .section-nav__link {
@@ -255,6 +255,16 @@
   background: linear-gradient(90deg, #da9b40, #b87e2e);
 }
 
+[data-theme="dark"] .contact-table {
+  background: rgba(17, 22, 29, 0.72);
+  border-color: rgba(57, 102, 158, 0.45);
+}
+
+[data-theme="dark"] .contact-table th,
+[data-theme="dark"] .contact-table td {
+  border-bottom-color: rgba(57, 102, 158, 0.24);
+}
+
 [data-theme="dark"] .sidebar__divider,
 [data-theme="dark"] .sidebar__controls,
 [data-theme="dark"] .project-card__links,
@@ -282,7 +292,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.9rem;
+  scroll-padding-top: 6.4rem;
   -webkit-text-size-adjust: 100%;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -475,7 +485,7 @@ button {
   height: 100%;
   border-radius: calc(var(--radius-lg) - 6px);
   object-fit: cover;
-  object-position: center 34%;
+  object-position: center 48%;
   background: var(--surface-alt);
 }
 
@@ -509,17 +519,19 @@ button {
 
 .avatar-wrap .status-pill {
   position: absolute;
-  left: 0.55rem;
-  right: 0.55rem;
-  bottom: 0.55rem;
+  top: 0.52rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1rem);
   z-index: 2;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.34rem 0.65rem;
+  gap: 0.42rem;
+  padding: 0.3rem 0.68rem;
   border-radius: 10px;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
   color: #047857;
   background: rgba(255, 255, 255, 0.88);
@@ -528,7 +540,7 @@ button {
   border: 1px solid rgba(16, 185, 129, 0.34);
   box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.22);
   line-height: 1.2;
-  text-align: center;
+  white-space: nowrap;
 }
 
 .status-dot {
@@ -637,54 +649,74 @@ button {
   color: #fff;
 }
 
-/* Contact List */
-.contact-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.38rem;
+/* Contact Table */
+.contact-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  overflow: hidden;
 }
 
-.contact-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.58rem;
-  min-width: 0;
+.contact-table th,
+.contact-table td {
+  padding: 0.38rem 0.52rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.28;
 }
 
-.contact-list .icon {
-  margin-top: 0.16rem;
-  color: var(--muted);
-  width: 15px;
-  height: 15px;
+.contact-table tr:last-child th,
+.contact-table tr:last-child td {
+  border-bottom: 0;
 }
 
-.contact-list div {
-  display: grid;
-  gap: 0;
-  min-width: 0;
-  line-height: 1.3;
-}
-
-.contact-list span {
+.contact-table th {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.61rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.contact-table__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.contact-table th .icon {
+  width: 13px;
+  height: 13px;
   color: var(--muted);
 }
 
-.contact-list a,
-.contact-list strong {
-  font-size: 0.8rem;
+.contact-table td {
+  text-align: right;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
 
-.contact-list a:hover {
+.contact-table td a,
+.contact-table td strong {
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.contact-table td a:hover {
   color: var(--accent-text);
+}
+
+.sidebar__section--contact .quick-actions {
+  margin-top: 0.55rem;
 }
 
 .sidebar__divider {
@@ -923,10 +955,8 @@ button {
   position: relative;
   z-index: 2;
   pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.36rem;
-  padding: 0.42rem 0.42rem 0.38rem;
+  display: block;
+  padding: 0.42rem;
   background: var(--surface);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -947,11 +977,16 @@ button {
 }
 
 .nav-progress {
-  height: 4px;
-  margin: 0 0.22rem;
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2.5px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.06);
   overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .nav-progress__fill {
@@ -1814,11 +1849,12 @@ button {
   }
 
   .avatar-wrap .status-pill {
-    left: 0.35rem;
-    right: 0.35rem;
-    bottom: 0.35rem;
-    padding: 0.2rem 0.32rem;
-    font-size: 0.59rem;
+    top: 0.38rem;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.22rem 0.48rem;
+    font-size: 0.62rem;
     gap: 0.28rem;
     border-radius: 7px;
     white-space: nowrap;
@@ -1880,12 +1916,13 @@ button {
   }
 
   .avatar-wrap .status-pill {
-    left: 0.55rem;
-    right: 0.55rem;
-    bottom: 0.55rem;
-    padding: 0.34rem 0.65rem;
-    font-size: 0.72rem;
-    gap: 0.45rem;
+    top: 0.52rem;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.3rem 0.68rem;
+    font-size: 0.71rem;
+    gap: 0.42rem;
     border-radius: 10px;
   }
 
@@ -2043,24 +2080,40 @@ button {
     display: none !important;
   }
 
-  .contact-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 2pt 8pt;
+  .sidebar__divider--contact,
+  .sidebar__section--contact .mini-title {
+    display: none !important;
   }
 
-  .contact-list .icon {
-    width: 11px;
-    height: 11px;
-    margin-top: 1px;
+  .sidebar__section--contact {
+    grid-column: auto !important;
   }
 
-  .contact-list span {
-    font-size: 5.5pt;
+  .contact-table {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 6px;
   }
 
-  .contact-list a,
-  .contact-list strong {
-    font-size: 6.4pt;
+  .contact-table th,
+  .contact-table td {
+    padding: 1.5pt 4pt;
+    font-size: 6.2pt;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .contact-table th {
+    font-size: 5.4pt;
+  }
+
+  .contact-table th .icon {
+    width: 9px;
+    height: 9px;
+  }
+
+  .contact-table td a,
+  .contact-table td strong {
+    font-size: 6.2pt;
     white-space: nowrap;
   }
 
