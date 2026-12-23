@@ -345,8 +345,9 @@
   function syncNavBorderGeometry() {
     const nav = $(".section-nav");
     const svg = $(".nav-progress-svg", nav || document);
-    const rect = $("#scroll-progress-rect");
-    if (!nav || !svg || !rect) return;
+    const topPath = $("#scroll-progress-top");
+    const bottomPath = $("#scroll-progress-bottom");
+    if (!nav || !svg || !topPath || !bottomPath) return;
 
     const w = nav.offsetWidth;
     const h = nav.offsetHeight;
@@ -354,25 +355,33 @@
 
     const r = parseFloat(getComputedStyle(nav).borderTopLeftRadius) || 20;
     const inset = 0.75;
-    const rx = Math.max(0, Math.min(r - inset, (h - inset * 2) / 2));
+    const x0 = inset;
+    const y0 = inset;
+    const x1 = w - inset;
+    const y1 = h - inset;
+    const ym = h / 2;
+    const rx = Math.max(0, Math.min(r - inset, (y1 - y0) / 2));
+
+    const dTop = `M ${x0} ${ym} L ${x0} ${y0 + rx} A ${rx} ${rx} 0 0 1 ${x0 + rx} ${y0} L ${x1 - rx} ${y0} A ${rx} ${rx} 0 0 1 ${x1} ${y0 + rx} L ${x1} ${ym}`;
+    const dBottom = `M ${x0} ${ym} L ${x0} ${y1 - rx} A ${rx} ${rx} 0 0 0 ${x0 + rx} ${y1} L ${x1 - rx} ${y1} A ${rx} ${rx} 0 0 0 ${x1} ${y1 - rx} L ${x1} ${ym}`;
 
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-    rect.setAttribute("x", String(inset));
-    rect.setAttribute("y", String(inset));
-    rect.setAttribute("width", String(Math.max(0, w - inset * 2)));
-    rect.setAttribute("height", String(Math.max(0, h - inset * 2)));
-    rect.setAttribute("rx", String(rx));
-    rect.setAttribute("ry", String(rx));
+    topPath.setAttribute("d", dTop);
+    bottomPath.setAttribute("d", dBottom);
   }
 
   function syncScrollProgress() {
-    const rect = $("#scroll-progress-rect");
-    if (!rect) return;
+    const group = $("#scroll-progress-group");
+    const topPath = $("#scroll-progress-top");
+    const bottomPath = $("#scroll-progress-bottom");
+    if (!group || !topPath || !bottomPath) return;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    rect.style.strokeDashoffset = (100.5 * (1 - ratio)).toFixed(3);
-    rect.style.opacity = ratio > 0.002 ? "1" : "0";
-    rect.style.setProperty("--scroll-p", ratio.toFixed(4));
+    const offset = (100.5 * (1 - ratio)).toFixed(3);
+    topPath.style.strokeDashoffset = offset;
+    bottomPath.style.strokeDashoffset = offset;
+    group.style.opacity = ratio > 0.002 ? "1" : "0";
+    group.style.setProperty("--scroll-p", ratio.toFixed(4));
   }
 
   function animateFilterRender(el, renderFn) {

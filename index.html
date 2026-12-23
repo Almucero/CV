@@ -217,23 +217,21 @@
             </div>
             <svg class="nav-progress-svg" aria-hidden="true">
               <defs>
-                <linearGradient id="nav-progress-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="nav-progress-grad-light" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#2563eb" />
                   <stop offset="55%" stop-color="#3b82f6" />
                   <stop offset="100%" stop-color="#6366f1" />
                 </linearGradient>
-                <linearGradient id="nav-progress-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#68b2f8" />
-                  <stop offset="50%" stop-color="#93ceff" />
-                  <stop offset="100%" stop-color="#c4d9ff" />
+                <linearGradient id="nav-progress-grad-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5ca8f6" />
+                  <stop offset="55%" stop-color="#8ccbff" />
+                  <stop offset="100%" stop-color="#c4dcff" />
                 </linearGradient>
               </defs>
-              <rect
-                id="scroll-progress-rect"
-                class="nav-progress-svg__stroke"
-                fill="none"
-                pathLength="100"
-              />
+              <g id="scroll-progress-group" class="nav-progress-svg__group">
+                <path id="scroll-progress-top" class="nav-progress-svg__stroke" fill="none" pathLength="100" />
+                <path id="scroll-progress-bottom" class="nav-progress-svg__stroke" fill="none" pathLength="100" />
+              </g>
             </svg>
           </nav>
         </div>
